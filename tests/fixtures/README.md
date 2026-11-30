@@ -1,0 +1,30 @@
+# Fixtures
+
+Real responses from official sites, captured 2026-11-30 ~04:15 UTC from the build environment, unmodified.
+Tests never touch the live web. `synthetic/` holds hand-written files that are NOT agency data.
+
+| file | source URL |
+|---|---|
+| bea/schedule_full_2026.html | https://www.bea.gov/news/schedule/full |
+| bea/schedule_next_year_2027.html | https://www.bea.gov/news/schedule/next-year |
+| bea/schedule_2026-11-30.html | https://www.bea.gov/news/schedule |
+| bea/bea_calendar.ics | https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics |
+| bea/current_releases_2026-11-30.html | https://www.bea.gov/news/current-releases |
+| bea/release_pio_2026-10.html | https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026 |
+| bea/release_gdp_2026-Q3_second.html | https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026 |
+| census/calendar_listview_2026.html | https://www.census.gov/economic-indicators/calendar-listview-2026.html |
+| census/calendar_listview_2027_redirected.html | https://www.census.gov/economic-indicators/calendar-listview-2027.html (served the indicators home page: not published yet) |
+| census/rss_*.xml | https://www.census.gov/economic-indicators/<name>.xml |
+| fed/fomccalendars_2026-11-30.htm | https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm |
+| fed/calendar_index_2026-11-30.htm | https://www.federalreserve.gov/newsevents/calendar.htm |
+| fed/calendar_2026-{november,december}.htm | https://www.federalreserve.gov/newsevents/2026-<month>.htm |
+| fed/statement_monetary20261028a.htm, statement_monetary20260916a.htm | https://www.federalreserve.gov/newsevents/pressreleases/monetary<date>a.htm |
+| fed/fomcminutes20261028.htm | https://www.federalreserve.gov/monetarypolicy/fomcminutes20261028.htm |
+| fed/beige_book_default.htm, data_releaseschedule.htm | federalreserve.gov (reference only) |
+| bls/bls_api_cpi_CUSR0000SA0_2026-11-30.json | https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0 |
+| bls/bls_api_threshold_reached.json | api.bls.gov POST response once the shared IP's daily limit was hit |
+| bls/bls_ics_403_access_denied.html | https://www.bls.gov/schedule/news_release/bls.ics (403 bot block) |
+
+Still needed from the Mac (BLS blocks this build environment): a real `bls.ics`, and BLS API responses
+for Employment Situation, PPI and JOLTS series, before those parsers can be armed. Also a GDP advance
+estimate release page before the advance parser is trusted.
