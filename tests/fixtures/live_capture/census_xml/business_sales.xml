@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/business_sales.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Manufacturing and Trade Inventories and Sales</title>
+    <link>https://www.census.gov/mtis/index.html</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Tue, 17 Nov 2026 10:00:00 -0500</pubDate>
+    <lastBuildDate>Tue, 17 Nov 2026 09:00:28 -0500</lastBuildDate>
+    <item>
+      <title>Manufacturing and Trade Inventories and Sales</title>
+      <link>https://www.census.gov/mtis/index.html</link>
+      <description><![CDATA[U.S. total business end-of-month inventories for September 2026 were $2,873.4 billion, up 0.5 percent (+/- 0.1 percent) from last month. U.S. total business sales were $2,162.5 billion, up 1.8 percent (+/- 0.2 percent) from last month.<p><br>September 2026: +0.5 % Change in Inventories<br>August 2026 (r): +0.4 % Change in Inventories<br></p>]]></description>
+      <guid isPermaLink="false">business_sales</guid>
+      <pubDate>Tue, 17 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

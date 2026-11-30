@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/home_sales.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: New Home Sales</title>
+    <link>https://www.census.gov/construction/nrs/</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Wed, 25 Nov 2026 10:00:00 -0500</pubDate>
+    <lastBuildDate>Wed, 25 Nov 2026 09:05:19 -0500</lastBuildDate>
+    <item>
+      <title>New Home Sales</title>
+      <link>https://www.census.gov/construction/nrs/</link>
+      <description><![CDATA[Sales of new single-family houses in October 2026 were at a seasonally adjusted annual rate of 701,000.  This is 14.2 percent (+/- 22.6%)* above the revised September 2026 estimate of 614,000.<p><br>October 2026: +14.2* % Change<br>September 2026 (r): -9.7* % Change<br></p>]]></description>
+      <guid isPermaLink="false">home_sales</guid>
+      <pubDate>Wed, 25 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

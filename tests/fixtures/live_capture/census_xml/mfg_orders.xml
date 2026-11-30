@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/mfg_orders.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Manufacturers' Shipments, Inventories, and Orders</title>
+    <link>https://www.census.gov/manufacturing/m3/</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Tue, 03 Nov 2026 10:00:00 -0500</pubDate>
+    <lastBuildDate>Tue, 03 Nov 2026 09:03:01 -0500</lastBuildDate>
+    <item>
+      <title>Manufacturers' Shipments, Inventories, and Orders</title>
+      <link>https://www.census.gov/manufacturing/m3/</link>
+      <description><![CDATA[New orders for manufactured goods in September, up three consecutive months, increased $12.2 billion or 1.8 percent to $677.2 billion.<p><br>September 2026: +1.8° % Change<br>August 2026 (r): +0.3° % Change<br></p>]]></description>
+      <guid isPermaLink="false">mfg_orders</guid>
+      <pubDate>Tue, 03 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

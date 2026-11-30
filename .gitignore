@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+data/*.sqlite3*
+data/raw/
+data/snapshots/
+data/health/
+data/exports/
+logs/
+.pytest_cache/
+dist/

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/durable_goods.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Advance Monthly Manufacturers' Shipments, Inventories, and Orders</title>
+    <link>https://www.census.gov/manufacturing/m3/</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Wed, 25 Nov 2026 08:30:00 -0500</pubDate>
+    <lastBuildDate>Wed, 25 Nov 2026 07:34:10 -0500</lastBuildDate>
+    <item>
+      <title>Advance Monthly Manufacturers' Shipments, Inventories, and Orders</title>
+      <link>https://www.census.gov/manufacturing/m3/</link>
+      <description><![CDATA[New orders for manufactured durable goods in October, up seven of the last eight months, increased $0.8 billion or 0.2 percent to $346.7 billion.<p><br>October 2026: +0.2° % Change<br>September 2026 (r): +2.0° % Change<br></p>]]></description>
+      <guid isPermaLink="false">durable_goods</guid>
+      <pubDate>Wed, 25 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

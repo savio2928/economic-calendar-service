@@ -1,0 +1,34 @@
+[project]
+name = "econ-calendar"
+version = "0.1.0"
+description = "Official U.S. economic calendar service (BLS, BEA, Census, Federal Reserve). Data collection only; no trading."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "icalendar>=5.0",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "PyYAML>=6.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+econ-calendar = "econ_calendar.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/econ_calendar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits real official websites; excluded by default (run with -m live)"]
+addopts = "-m 'not live'"

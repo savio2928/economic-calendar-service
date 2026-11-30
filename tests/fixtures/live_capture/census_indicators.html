@@ -1,0 +1,951 @@
+
+
+<!DOCTYPE HTML>
+<html class="docSize">
+
+<head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="description" content="The U.S. Census Bureau's economic indicator surveys provide monthly and quarterly data that are timely, reliable, and offer comprehensive measures of the U.S. economy. These surveys produce a variety of statistics covering construction, housing, international trade, retail trade, wholesale trade, services and manufacturing. The survey data provide measures of economic activity that allow analysis of economic performance and inform business investment and policy decisions. Other data included, which are not considered principal economic indicators, are the Quarterly Summary of State &amp; Local Taxes, Quarterly Survey of Public Pensions, and the Manufactured Homes Survey.">
+    <meta name="keywords" content="U.S. economy, economy, survey, data, construction, housing, international trade, retail trade, wholesale trade, services, manufacturing">
+    <meta name="apple-mobile-web-app-title" content="U.S. Census Bureau Economic Indicators">
+    
+    <!--Open Graph Sharing-->
+    <meta property="og:site_name" content="U.S. Census Bureau Economic Indicators">
+    <meta property="og:title" content="U.S. Census Bureau Economic Indicators">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="econ_assets/economic_indicators/marketing/ebr-open-graph.png">
+    <meta property="og:description" content="The U.S. Census Bureau's economic indicator surveys provide monthly and quarterly data that are timely, reliable, and offer comprehensive measures of the U.S. economy. These surveys produce a variety of statistics covering construction, housing, international trade, retail trade, wholesale trade, services and manufacturing. The survey data provide measures of economic activity that allow analysis of economic performance and inform business investment and policy decisions. Other data included, which are not considered principal economic indicators, are the Quarterly Summary of State &amp; Local Taxes, Quarterly Survey of Public Pensions, and the Manufactured Homes Survey.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://wdob.dev.adsd.census.gov%%baseDir%%">
+
+    <!--Twitter Sharing-->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:site" content="@uscensusbureau">
+    <meta property="twitter:creator" content="@uscensusbureau">
+
+    <!--Favicon-->
+    <link rel="icon" type="image/png" href="/econ_assets/economic_indicators/marketing/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/econ_assets/economic_indicators/marketing/favicon.svg" />
+    <link rel="shortcut icon" href="/econ_assets/economic_indicators/marketing/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/econ_assets/economic_indicators/marketing/apple-touch-icon.png" />
+    <link rel="manifest" href="/econ_assets/economic_indicators/marketing/site.webmanifest" />
+
+    <title>U.S. Census Bureau Economic Indicators</title>
+
+    <link rel="Stylesheet" type="text/css" href="econ_assets/economic_indicators/css/ebr-styles.css" media="screen">
+    <style>
+        .pt-20 {
+            padding-top: 30px;
+            font-size: 28px !important;
+        }
+        @media (max-width: 600px) {
+            .hidden-sm-down {
+                display: none !important;
+            }
+            .pt-20 {
+                padding-top: 0px;
+                font-size: 15px !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="usa-banner" role="banner">
+     <!-- GOV BANNER AND SIMPLE HEADER LAST UPDATED 11/17/2021 -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <script src="https://www.census.gov/main/uswds/uswds-2.12.0/js/uswds-init.min.js"></script>
+    <script
+        src="https://assets.adobedtm.com/7d6e749d4118/1f2b049df95b/launch-ENdc1ca6bab15e46a5b880a2c3f9d462ab.min.js"></script>
+    <!-- <link rel="stylesheet" href="https://www.census.gov/main/uswds/uswds-2.12.0/css/uswds.min.css" /> -->
+    <!--  <link rel="stylesheet" href="https://www.census.gov/main/.in/css/all_header_styles.css" /> -->
+    <link rel="stylesheet" href="https://www.census.gov/main/css/all_header_styles.css" />
+
+
+</head>
+
+<body>
+    <script src="https://www.census.gov/main/uswds/uswds-2.12.0/js/uswds.min.js"></script>
+    <section class="usa-banner" aria-label="Official government website">
+        <div class="usa-accordion">
+            <header class="usa-banner__header">
+                <div class="usa-banner__inner">
+                    <div class="grid-col-auto">
+                        <img class="usa-banner__header-flag"
+                            src="https://www.census.gov/main/uswds/uswds-2.12.0/img/us_flag_small.png"
+                            alt="U.S. flag" />
+                    </div>
+                    <div class="grid-col-fill tablet:grid-col-auto">
+                        <p class="usa-banner__header-text">
+                            An official website of the United States government
+                        </p>
+                    </div>
+                </div>
+            </header>
+        </div>
+    </section>
+    <section class="usa-banner" aria-label="Automotive Statistics">
+									<div class="usa-accordion">
+										<header class="usa-banner__header" style="background-color:#D1BBD5;">
+											<div class="usa-banner__inner">
+												<div class="grid-col-fill tablet:grid-col-auto">
+													<p class="usa-banner__header-text" style="padding-top: 5px;padding-bottom: 5px;">
+														Check out our new <a href="https://www.census.gov/econ/indviz/auto/main.html" target="_blank">Automotive Statistics</a> webpage where you can explore, interact with, and discover insights through a wide range of automotive-related indicator data!
+													</p>
+												</div>
+											</div>
+										</header>
+									</div>
+								</section>
+
+    <style id="antiClickjack">
+        body {
+            display: none !important
+        }
+    </style>
+    <script type="text/javascript" src="https://www.census.gov/main/javascript/clickjack.js"></script>
+    <script src="econ_assets/js/jquery.min.js"
+        class="cb-main-support global-file"></script>
+    <script src="https://www.census.gov/main/responsive-header/jquery/jquery-ui.js"
+        class="cb-main-support global-file"></script>
+
+    <!-- Check for jquery conflict -->
+    <script type="text/javascript">
+
+        // REMOTE SERVERS include adobe-launch in <head>
+        // 	$.ajax({
+        // 		type : 'get',
+        // 		url : "//www.census.gov/main/app-config/header/adobe-launch.txt',	
+        // 		dataType: 'text',            	
+        // 		success : function(data){		 		
+        // 	                var adobeLaunchScript = document.createElement("script");
+        // 	                adobeLaunchScript.setAttribute("src",data);
+        // 	                document.head.appendChild(adobeLaunchScript);
+        // 	            },
+        // 	    error : function(xhr, errorText, errorMessage){
+        // 	                console.log('adobe-launch URL recognition failed: ' + errorText);
+        // 	            }
+        // 	});
+
+        $acn = jQuery.noConflict();
+        if (typeof jQuery === 'undefined' || typeof $ === 'undefined') {
+            jQuery = $acn;
+            $ = $acn;
+        }
+        $(function () {
+            $('.cb-header-skip-nav').click(function () {
+                $('#cb-after-header-anchor').focus();
+            });
+        });
+    </script>
+
+    <script src="https://www.census.gov/main/responsive-header/bootstrap-custom/js/bootstrap.js"
+        class="cb-main-support global-file"></script>
+    <script src="https://www.census.gov/main/responsive-header/js/typeahead.js"
+        class="cb-main-support global-file"></script>
+
+
+    <style type="text/css">
+        header.hdr-primary,
+        header.hdr-primary>nav {
+            display: flex !important;
+            align-items: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            height: 64px !important;
+            background-color: #ffffff !important;
+            /* border-color: #112e51 !important;*/
+        }
+
+        header.hdr-primary>nav>div {
+            box-sizing: border-box !important;
+            height: 36.62px !important;
+            font-size: 20px !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.02em !important;
+            line-height: 30px !important;
+            white-space: nowrap !important;
+            vertical-align: baseline !important;
+            padding: 0 0 0 16px !important;
+            margin: 0 !important;
+            min-width: 150px !important;
+        }
+
+        header.hdr-primary>nav>div>a,
+        header.hdr-primary>nav>div>a>img {
+            padding: 0 !important;
+            margin: 0 !important;
+            border-style: none !important;
+            background: transparent !important;
+            text-decoration: none !important;
+        }
+
+        header.hdr-primary>nav>div>a {
+            box-sizing: border-box !important;
+            cursor: pointer !important;
+            text-decoration: none !important;
+        }
+
+        header.hdr-primary>nav>div>a>img {
+            width: 86px !important;
+            height: 33.62px !important;
+            margin-left: 15px !important;
+        }
+
+        hr.blue-line {
+            /* border-top-width: 2px;*/
+            /* border-color: #d0dce1;*/
+            margin: 0px;
+            border-bottom: #d0dce1 1px solid;
+
+        }
+    </style>
+    <button class="cb-header-skip-nav sr-only sr-only-focusable">Skip to main content</button>
+    <header class="hdr-primary">
+        <nav>
+            <!--  <div><a href="https://www.census.gov" id="census-home-link"><img src="https://data.census.gov/cedsci/img/census-logo-white.25c8cb29.svg" alt="United States Census Bureau" title="U.S. Census Bureau"></a></div> 
+          <div><a href="https://www.census.gov" id="census-home-link"><img src="https://www.census.gov/main/.in/USCENSUS_IDENTITY_SOLO_White_2in_TM.svg" alt="United States Census Bureau" title="U.S. Census Bureau"></a></div>
+    -->
+            <div><a href="https://www.census.gov" id="census-home-link"><img
+                        src="https://www.census.gov/main/img/USCENSUS_IDENTITY_SOLO_BLACK_1.5in_R_no_padding.svg"
+                        alt="United States Census Bureau" title="U.S. Census Bureau"></a></div>
+        </nav>
+    </header>
+    <hr class="blue-line">
+    <a class="sr-only" tabindex="-1" id="cb-after-header-anchor">end of header</a>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62708b03ad2820f',t:'MTc5NjAxMjE1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62708b03ad2820f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+</html>
+    </div>
+    <style>
+ html {
+    max-width: 2560px;
+    margin: 0 auto;
+    box-shadow: 0px 2px 8px 0px rgba(17,46,81,0.3);
+ }
+
+ main { flex: 1; }
+
+ .eii-master-padding {
+    padding-top: 20px;
+    padding-bottom: 1.5rem;
+    padding-left: 28px;
+    padding-right: 28px;
+ }
+
+ .envelope-eii { max-width: 2560px; margin: 0 auto; padding-top: 20px; }
+ .envelope { 
+    max-width: 2560px; 
+    margin: 0 auto; 
+    padding: 1.5rem 28px 1.5rem 28px; 
+ }
+
+ @media screen and (max-width: 430px) {
+  .envelope { padding: 0.8rem; }
+  .eii-master-padding { padding-left: 0.8rem; padding-right: 0.8rem; }
+ }
+
+ .eii-flexBox-container {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-around;
+    width: 228px;
+    column-gap: 35px;
+    margin-left: auto;
+    margin-right: 21%;
+ }
+
+ @media screen and (max-width: 2360px) { .eii-flexBox-container { margin-right: 20.5%; }}
+ @media screen and (max-width: 2160px) { .eii-flexBox-container { margin-right: 19.5%; }}
+ @media screen and (max-width: 1920px) { .eii-flexBox-container { margin-right: 18.5%; }}
+ @media screen and (max-width: 1600px) { .eii-flexBox-container { margin-right: 14%; }}
+ @media screen and (max-width: 1100px) { .eii-flexBox-container { margin-right: 12%; }}
+ @media screen and (max-width: 960px)  { .eii-flexBox-container { justify-content: center; margin: 0 auto; }}
+ @media screen and (max-width: 768px)  { .eii-flexBox-container { justify-content: center; margin: 0 auto; }}
+ @media screen and (max-width: 480px)  { .eii-flexBox-container { justify-content: center; margin: auto auto; }}
+
+ .eii-btn { background-color: transparent; border: transparent; }
+ .eii-btn:hover { cursor: pointer; opacity: 0.5; }
+
+ hr.style14 {
+    border: 0;
+    height: 1px;
+    background-image: -webkit-linear-gradient(left, #fcfdfd, #b3c4cc, #fcfdfd);
+    background-image: -moz-linear-gradient(left, #fcfdfd, #b3c4cc, #fcfdfd);
+    background-image: -ms-linear-gradient(left, #fcfdfd, #b3c4cc, #fcfdfd);
+    background-image: -o-linear-gradient(left, #fcfdfd, #b3c4cc, #fcfdfd);
+    margin-top: 1rem;
+    margin-bottom: 0.4rem;
+    opacity: 0;
+ }
+
+ .preFooter {
+    margin: 0 auto;
+    width: 90%;
+    padding: 30px 0 30px 0;
+    clear: both;
+ }
+
+ p.prefooter-text-container { max-width: 2560px; }
+ p.pushed-margins { max-width: 2560px; padding: 1rem 0 1rem 1rem; }
+
+ .symbols-explained-first {
+    color: #4f6e7c;
+    margin-right: 0.7rem;
+    font-size: 1.5rem;
+ }
+
+ .symbols-explained {
+    color: #4f6e7c;
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+ }
+
+ .symbols-explained-last {
+    color: #4f6e7c;
+    margin-right: 0.4rem;
+    font-size: 1.2rem;
+ }
+
+ header.hdr-primary>nav>div>a>img {
+    width: 86px !important;
+    height: 33.62px !important;
+    margin-left: 13px !important;
+ }
+
+ .usa-banner__inner {
+    padding-left: 2.0rem;
+    padding-right: 1rem;
+    max-width: 64rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-right: 0;
+ }
+
+ .usa-accordion__content {
+    margin-top: 0;
+    overflow: auto;
+    padding: 2rem 1rem calc(1rem - 0.25rem) 3rem;
+ }
+
+ @media screen and (max-width: 639px) {
+
+    .eii-master-padding {
+        padding-top: 20px;
+        padding-bottom: 1.5rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .usa-banner__header {
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: normal;
+        min-height: 2rem;
+        position: relative;
+    }
+
+    .usa-banner__inner {
+        padding-left: 0rem;
+        padding-right: 0rem;
+        max-width: 64rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding-right: 0;
+    }
+
+    .usa-banner__header,
+    .usa-accordion {
+        padding-left: 0.7rem;
+        padding-bottom: 0;
+    }
+
+    .usa-accordion__content {
+        margin-top: 0;
+        overflow: auto;
+        padding: 2rem 0rem calc(1rem - 0rem) 3rem;
+    }
+
+    header.hdr-primary>nav>div {
+        box-sizing: border-box !important;
+        height: 36.62px !important;
+        font-size: 20px !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.02em !important;
+        line-height: 30px !important;
+        white-space: nowrap !important;
+        vertical-align: baseline !important;
+        padding: 0 0 0 5px !important;
+        margin: 0 !important;
+        min-width: 150px !important;
+    }
+ }
+
+ .gv_card-title>a,
+ .td__indicator-name>a { 
+    text-decoration: none; 
+    color: var(--text-color-100); 
+ }
+
+ .gv_card-title>a:hover,
+ .td__indicator-name>a:hover {
+    text-decoration: underline;
+    color: var(--active-color);
+ }
+
+ /* Styling for the popup */
+ .popup[data-title]:hover:after {
+    content: attr(data-title);
+    position: absolute;
+    white-space: wrap;
+    top: 100%;
+    left: 10%;
+    background-color: #2c3a41;
+    color: #fff;
+    border-radius: 5px;
+    padding: 10px 10px;
+    font-size: 14px;
+    z-index: 999;
+    box-shadow: 0px 3px 6px 0px rgba(19, 27, 30, 0.2);
+    width: 230px;
+    margin-top: 10px;
+    font-weight: 400;
+    text-align: center;
+ }
+
+ /* Styling for the arrow pointing upwards */
+ .popup[data-title]:hover:before {
+    content: '';
+    position: absolute;
+    bottom: -11px;
+    /* Position the arrow just below the link */
+    left: 40%;
+    rotate: 180deg;
+    border-width: 16px;
+    border-style: solid;
+    border-color: #222c32 transparent transparent transparent;
+ }
+
+ /* Ensures the link does not affect the popup placement */
+ .popup {
+    position: relative;
+    display: inline-block;
+    z-index: 999;
+ }
+
+ /* Styling for the popup */
+ .popupTC[data-title]:hover:after {
+    content: attr(data-title);
+    position: absolute;
+    white-space: wrap;
+    top: 100%;
+    left: 0%;
+    background-color: #2c3a41;
+    color: #fff;
+    border-radius: 5px;
+    padding: 10px 10px;
+    font-size: 14px;
+    z-index: 999;
+    box-shadow: 0px 3px 6px 0px rgba(19, 27, 30, 0.2);
+    width: 280px;
+    margin-top: 10px;
+    font-weight: 400;
+    text-align: center;
+ }
+
+ /* Styling for the arrow pointing upwards */
+ .popupTC[data-title]:hover:before {
+    content: '';
+    position: absolute;
+    bottom: -11px;
+    /* Position the arrow just below the link */
+    left: 50%;
+    rotate: 180deg;
+    border-width: 16px;
+    border-style: solid;
+    border-color: #222c32 transparent transparent transparent;
+ }
+
+ /* Ensures the link does not affect the popup placement */
+ .popupTC { position: relative; display: inline-block; }
+ .card-padding-top { padding-top: 0; }
+</style>
+
+
+<div class="eii-master-padding">
+    <div class="ui-helper-clearfix" id="breadcrumbs" style="letter-spacing: -0.02em;line-height: 0;">
+      <div class="uscb-color-primary" style="font-family: 'Roboto', sans-serif; font-size:11px;">
+        <span class="hidden-sm-down">You are here: </span><a href="/" id="anch_2">Census.gov</a> ›
+        <a href="/economic-indicators/index.php" id="anch_3">U.S. Census Bureau Economic Indicators</a>
+      </div>
+    </div>
+  
+    <section class="envelope-eii marBot-32">
+      <div class="ebr__intro-container">
+        <div class="ebr__logo-area">
+          <section class="ebrLogo__flexbox">
+            <div class="ebrLogo__point">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 108" aria-labelledby="ebrLogoTitle" width="28" height="108">
+                <title id="ebrLogoTitle">Index of Economic Activity Logo</title>
+                <path d="M0 .3h13.3v107.5H0z" style="fill:#215a8e"/>
+                <linearGradient id="eiiPoint" x1="20.0031" x2="20.0031" y1="107.7496" y2=".2504" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" style="stop-color:#215a8e"/>
+                  <stop offset="1" style="stop-color:#112e51"/>
+                </linearGradient>
+                <path d="M13.3.3 26.7 54l-13.4 53.7" style="fill:url(#eiiPoint)" />
+              </svg>
+            </div>
+            <div class="ebrLogo__space"></div>
+            <div class="ebrLogo__text">
+              <div class="ebrLogo__wordBox">
+                <h1 class="dark-title" tabindex="0">Census Bureau Economic Briefing Room</h1>
+                <h2 class="light-title eii-title-color" tabindex="0">Index of Economic Activity</h2>
+              </div>
+            </div>
+            <div class="ebrLogo__space"></div>
+            <div class="ebrLogo__rightBorder"></div>
+          </section>
+        </div>
+  
+        <div class="ebr__text-area">
+            <div class="eii-flexBox-container">
+                <a href="https://www.census.gov/economic-indicators/indicator.xml" target="_blank" class="eii-btn" aria-label="RSS Feed" style="text-decoration: none;">
+                    <div class="image-container" style="text-align: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" id="eii-rss-icon" viewBox="0 0 45 45" width="35" aria-labelledby="rssTitle">
+                            <title id="rssTitle">RSS Feed</title>
+                            <path class="eii-icon-color" d="M33.347435 42.7264137c-.4693565 0-.8496628-.3803101-.8496628-.8496666-.0006828-7.9032288-3.0696659-15.3248711-8.6424408-20.896965-5.4181347-5.4184752-12.6317778-8.4854212-20.3113785-8.6366615-.4693542-.0095158-.8421865-.3969622-.8330102-.8663168.0091765-.4632368.3877866-.8330097.8493936-.8330097h.0169933c8.1210146.1600761 15.7493639 3.4040918 21.4794979 9.1345625 5.8938751 5.8932686 9.1395912 13.7407627 9.1402702 22.0983906 1e-7 .4693565-.3806495.8496665-.8496627.8496665z" />
+                            <path class="eii-icon-color" d="M24.8548756 42.7270927c-.4693527 0-.8496628-.3806496-.8496628-.8496628-.0003395-5.6315727-2.1873035-10.9195385-6.1576824-14.8898468-3.9706478-3.9709873-9.258954-6.1576824-14.8912039-6.1576824-.4690144 0-.8496637-.3803082-.8496637-.8496628s.3806493-.8496647.8496637-.8496647c6.0860405 0 11.800808 2.3634243 16.0926285 6.6555862 4.2915497 4.2908001 6.6552448 10.0056381 6.6555843 16.0912704.000001.4690134-.3806486.8496629-.8496637.8496629zM16.3619785 42.7264137c-.4693537 0-.8496628-.3803101-.8496628-.8496666-.0003405-3.3585472-1.3047438-6.5128403-3.6728563-8.8810234-2.3682528-2.3685207-5.5225434-3.672924-8.8814335-3.672924h-.0016992c-.4690144 0-.8496637-.3803101-.8496637-.8496647s.3806493-.8496628.8496637-.8496628h.0016992c3.8132904 0 7.3937721 1.4811325 10.0827875 4.1708279 2.6893559 2.6886749 4.1704884 6.2694969 4.1708298 10.0824471 0 .4693565-.3806495.8496665-.8496647.8496665zM5.3598547 42.7872467c-.8483043 0-1.697288-.3228722-2.3433025-.968956-1.2918981-1.2921677-1.2918981-3.3942337 0-4.6864052 1.2920988-1.2918282 3.3945062-1.2918282 4.6867447 0 .6259623.6256943.9705858 1.4580231.9705858 2.3433723 0 .8850098-.3446236 1.7170029-.9705858 2.3430328-.6461542.6460839-1.4951379.9689561-2.3434422.9689561zm1.7424903-1.5694962h.0081568-.0081568zm-1.7424903-3.3565101c-.4136162 0-.8268924.1573563-1.1416078.4720726-.629431.6294289-.629431 1.6537857 0 2.2835541.6297703.6290932 1.6534452.6290932 2.283216 0 .3051991-.3051987.4730926-.710659.4730926-1.1416092 0-.4316292-.1678934-.8367462-.4730926-1.1419449-.3147153-.3143768-.7283315-.4720726-1.1416082-.4720726zM42.1027069 42.7889481c-.4690132 0-.8496628-.3806496-.8496628-.8496628-.0003395-10.172514-3.9533157-19.7274914-11.1305923-26.9051094C23.1433849 8.0553789 13.8558111 4.1051221 3.970145 3.9103794c-.4693542-.0095162-.8421865-.3969629-.83335-.866317.009856-.4690144.42925-.8228142.8663168-.8330102 10.3271513.2039192 20.0299683 4.330905 27.3208351 11.6216993 7.4983807 7.4987917 11.6280842 17.4803009 11.6284237 28.1065331-9e-7 .4690139-.3803072.8496635-.8496637.8496635z" />
+                        </svg>
+                        <p style="width: 100; font-size: 0.75rem;">RSS</p>
+                    </div>
+                </a>
+
+                <a href="https://public.govdelivery.com/accounts/USCENSUS/subscriber/new?category_id=USCENSUS_C52" target="_blank" class="eii-btn" aria-label="Email Updates" style="text-decoration: none;">
+                    <div class="image-container" style="text-align: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" id="eii-email-icon" viewBox="0 0 45 45" width="35" aria-labelledby="emailTitle">
+                            <title id="emailTitle">Subscribe</title>
+                            <path class="eii-icon-color" d="M41.0604057 42.6475143H3.9396191c-.3760765 0-.6811953-.3051186-.6811953-.6811981V17.9577255c0-.3760777.3051188-.6811962.6811953-.6811962.3761024 0 .6811957.3051186.6811957.6811962v23.3273964h35.7583961V17.9577255c0-.3760777.3048439-.6811962.6811943-.6811962.3766212 0 .6811943.3051186.6811943.6811962v24.0085907c5e-7 .3760796-.3045725.6811981-.6811938.6811981z" />
+                            <path class="eii-icon-color" d="M22.1392193 34.075531c-1.3337345 0-2.6666508-.4634094-3.6818943-1.3907738L5.8811355 21.1953144c-.2775545-.2538109-.2972045-.6844711-.0433936-.9622993.2540836-.2786446.6844707-.2969303.9625707-.0433922L19.3767738 31.678791c1.522047 1.3910484 3.9998417 1.3921394 5.5246162 0l12.5756416-11.4891682c.2781029-.2535381.7084885-.2352524.9625702.0433922.2532654.2778282.2341614.7084885-.0433922.9622993L25.8205662 32.6847572c-1.0149689.9273644-2.3487034 1.3907738-3.6813469 1.3907738zM41.0604057 18.6389198c-.1642952 0-.3285904-.0589485-.4595909-.1782131L25.826025 4.9620652c-1.8339882-1.6756973-4.8188305-1.6756973-6.6514797 0l-14.77561 13.498642c-.2772813.2543564-.708487.2347069-.9622977-.0436668-.2538109-.2778263-.2341609-.7084866.0436664-.9622974L18.2550948 3.956101c2.34161-2.1388338 6.149889-2.1374693 8.4901085 0l14.7747898 13.498642c.2775536.2538109.2966576.6844711.043396.9622974-.1345485.1473746-.3187678.2218794-.5029834.2218794zM6.3407497 40.1978302c-.1842432 0-.3684354-.0745087-.5030079-.2218819-.2538109-.2775536-.2341609-.7084846.0433936-.9620247l7.4855084-6.838974c.2781-.2532635.7085123-.2352505.9625702.043396.2532654.2778244.2341614.7084846-.0433931.9622955l-7.4855084 6.838974c-.1309991.1192628-.2952938.1782151-.4595628.1782151zM37.9366226 40.1978302c-.1642685 0-.3285904-.0589523-.4595909-.178215l-7.4844151-6.8376083c-.2772827-.2538109-.2966595-.6844711-.0431213-.9622993.2540836-.2786446.6844711-.2966576.9625721-.043663l7.4841423 6.8378792c.2775536.25354.2966576.6844711.0433922.9620247-.1345444.147373-.3187637.2218817-.5029793.2218817z" />
+                        </svg>
+                        <p style="width: 100; font-size: 0.75rem;">Subscribe</p>
+                    </div>
+                </a>
+
+                <a href="https://www.census.gov/economic-indicators/calendar-listview.html" target="_blank" class="eii-btn" aria-label="Calendar" style="text-decoration: none;">
+                    <div class="image-container" style="text-align: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" id="eii-calendar-icon" viewBox="0 0 45 45" width="35" aria-labelledby="calendarTitle">
+                            <title id="calendarTitle">Calendar</title>
+                            <path class="eii-icon-color" d="M36.2114563 42.2517662H8.7881813c-2.4352212 0-4.4168901-1.9813042-4.4168901-4.4172516V10.411602c0-2.435945 1.9816689-4.4172521 4.4168901-4.4172521h27.423275c2.435585 0 4.4172516 1.981307 4.4172516 4.4172521v27.4229126c0 2.4359474-1.9816666 4.4172516-4.4172516 4.4172516zM8.7881813 7.7987933c-1.440589 0-2.6128082 1.1725812-2.6128082 2.6128087v27.4229126c0 1.4402275 1.1722193 2.6128082 2.6128082 2.6128082h27.423275c1.4409523 0 2.6131706-1.1725807 2.6131706-2.6128082V10.411602c0-1.4402275-1.1722183-2.6128087-2.6131706-2.6128087H8.7881813z" />
+                            <path class="eii-icon-color" d="M14.833375 10.6846733c-.4980392 0-.9020414-.4032774-.9020414-.9020405V3.6502731c0-.4987628.4040022-.902041.9020414-.902041.4984007 0 .9024029.4032781.9024029.902041v6.1323595c0 .4987633-.4040022.9020407-.9024029.9020407zM30.0299091 10.6846733c-.4984016 0-.9024029-.4032774-.9024029-.9020405V3.6502731c0-.4987628.4040012-.902041.9024029-.902041.4980392 0 .9020405.4032781.9020405.902041v6.1323595c0 .4987633-.4040012.9020407-.9020405.9020407zM39.7266693 16.190958H5.2733321c-.4984012 0-.902041-.4036407-.902041-.9024029 0-.4984016.4036398-.9020414.902041-.9020414h34.4533386c.4980392 0 .9020386.4036398.9020386.9020414-.0000014.4987622-.4040007.9024029-.90204.9024029zM27.7635937 22.2430229H24.032095c-.4980392 0-.9020405-.4032784-.9020405-.9020405s.4040012-.9020405.9020405-.9020405h3.7314987c.4980392 0 .9020405.4032784.9020405.9020405s-.4040013.9020405-.9020405.9020405zM34.5592842 22.2430229h-3.7315006c-.4980392 0-.9020405-.4032784-.9020405-.9020405s.4040012-.9020405.9020405-.9020405h3.7315006c.4980392 0 .9020386.4032784.9020386.9020405s-.4039993.9020405-.9020386.9020405zM14.171854 27.1087646h-3.7318602c-.4980392 0-.9020405-.4036407-.9020405-.9020424 0-.4987621.4040012-.9024029.9020405-.9024029h3.7318602c.4984016 0 .9020414.4036407.9020414.9024029 1e-7 .4984017-.4036397.9020424-.9020414.9020424zM20.9675426 27.1087646h-3.7311363c-.4984016 0-.9020405-.4036407-.9020405-.9020424 0-.4987621.4036388-.9024029.9020405-.9024029h3.7311363c.4984016 0 .9024029.4036407.9024029.9024029 0 .4984017-.4040012.9020424-.9024029.9020424zM27.7635937 27.1087646H24.032095c-.4980392 0-.9020405-.4036407-.9020405-.9020424 0-.4987621.4040012-.9024029.9020405-.9024029h3.7314987c.4980392 0 .9020405.4036407.9020405.9024029 0 .4984017-.4040013.9020424-.9020405.9020424zM34.5592842 27.1087646h-3.7315006c-.4980392 0-.9020405-.4036407-.9020405-.9020424 0-.4987621.4040012-.9024029.9020405-.9024029h3.7315006c.4980392 0 .9020386.4036407.9020386.9024029 0 .4984017-.4039993.9020424-.9020386.9020424zM14.171854 31.9741421h-3.7318602c-.4980392 0-.9020405-.4032764-.9020405-.9020405 0-.4987621.4040012-.9020405.9020405-.9020405h3.7318602c.4984016 0 .9020414.4032784.9020414.9020405 1e-7 .498764-.4036397.9020405-.9020414.9020405zM20.9675426 31.9741421h-3.7311363c-.4984016 0-.9020405-.4032764-.9020405-.9020405 0-.4987621.4036388-.9020405.9020405-.9020405h3.7311363c.4984016 0 .9024029.4032784.9024029.9020405 0 .498764-.4040012.9020405-.9024029.9020405zM27.7635937 31.9741421H24.032095c-.4980392 0-.9020405-.4032764-.9020405-.9020405 0-.4987621.4040012-.9020405.9020405-.9020405h3.7314987c.4980392 0 .9020405.4032784.9020405.9020405 0 .498764-.4040013.9020405-.9020405.9020405zM34.5592842 31.9741421h-3.7315006c-.4980392 0-.9020405-.4032764-.9020405-.9020405 0-.4987621.4040012-.9020405.9020405-.9020405h3.7315006c.4980392 0 .9020386.4032784.9020386.9020405 0 .498764-.4039993.9020405-.9020386.9020405zM14.171854 36.8387985h-3.7318602c-.4980392 0-.9020405-.4032784-.9020405-.9020424 0-.4983978.4040012-.9020386.9020405-.9020386h3.7318602c.4984016 0 .9020414.4036407.9020414.9020386 1e-7 .4987641-.4036397.9020424-.9020414.9020424zM20.9675426 36.8387985h-3.7311363c-.4984016 0-.9020405-.4032784-.9020405-.9020424 0-.4983978.4036388-.9020386.9020405-.9020386h3.7311363c.4984016 0 .9024029.4036407.9024029.9020386 0 .4987641-.4040012.9020424-.9024029.9020424z" />
+                        </svg>
+                        <p style="width: 100; font-size: 0.75rem;">Calendar</p>
+                    </div>
+                </a>
+
+                <a href="https://www.census.gov/econ/indviz/gallery.html" target="_blank" class="eii-btn" aria-label="Indviz" style="text-decoration: none;">
+                    <div class="image-container" style="text-align: center;">
+                        <svg xmlns="http://www.w3.org/2000/svg" id="eii-barviz-icon" viewBox="0 0 45 45" width="35" aria-labelledby="barvizTitle">
+                            <title id="barvizTitle">Visualizations</title>
+                            <path class="eii-icon-color" d="M3 42h40v2H3 M10 22h2v22h-2 M16 17h2v27h-2 M22 8h2v36h-2 M28 14h2v30h-2 M34 7h2v37h-2" />
+                        </svg>
+                        <p style="width: 100; font-size: 0.75rem;">Visualizations</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  
+  
+  
+  <header class="\model\deck \view\card">
+    <a href="{path:WWWSURL}economic-indicators/calendar-listview.html" title="Economic Indicator Release Schedule">
+      <span class="simple-line-icons icon-calendar"></span>
+    </a>
+    <a href="{path:WWWSURL}economic-indicators/indicator.xml" title="Economic Indicator Briefing Room RSS Feed" target="_blank">
+      <span class="simple-line-icons icon-feed"></span>
+    </a>
+    <a href="https://public.govdelivery.com/accounts/USCENSUS/subscriber/new?category_id=USCENSUS_C52" title="Get e-mail updates when any Economic Indicator information changes." target="_blank">
+      <span class="simple-line-icons icon-envelope-open"></span>
+    </a>
+  </header>
+  
+  
+  
+  
+  <iframe src="econ_assets/econindex/index.html" class="indicator-frame" allowfullscreen="" frameborder="0" scrolling="no" title="Economic Index"></iframe>
+  
+  
+  <hr class="style14">
+  
+
+  <!----------------------
+     Where EBR begins
+  ----------------------->
+  <section class="container">
+
+    
+    <section class="envelope marBot-32">
+        <div class="ebr__intro-container">
+
+            <div class="ebr__logo-area">
+                <section class="ebrLogo__flexbox" role="img" aria-label="Census Bureau Economic Briefing Room Logo">
+
+                    <div class="ebrLogo__point">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 108" aria-hidden="true" width="28" height="108">
+                            <path d="M0 .3h13.3v107.5H0z" style="fill:#076c79"/>
+                            <linearGradient id="ebrPoint" x1="20.0031" x2="20.0031" y1="107.7496" y2=".2504" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" style="stop-color:#076c79"/>
+                                <stop offset="1" style="stop-color:#112e51"/>
+                            </linearGradient>
+                            <path d="M13.3.3 26.7 54l-13.4 53.7" style="fill:url(#ebrPoint)" />
+                        </svg>
+                    </div><!--Logo__point-->
+
+                    <div class="ebrLogo__space"></div>
+
+                    <div class="ebrLogo__text">
+                     <div class="ebrLogo__wordBox">
+                      <h1 class="dark-title" tabindex="0">Census Bureau Economic Briefing Room</h1>
+                      <h2 class="light-title ebr-title-color" tabindex="0">Economic Indicators</h2>
+                     </div><!--logo__wordbox-->
+                    </div><!--logo__text-->
+
+                    <div class="ebrLogo__space"></div>
+                    <div class="ebrLogo__rightBorder"></div>
+
+                </section>
+            </div><!--ebr__logo-area-->
+
+            <div class="ebr__text-area">
+                <p class="ebr__intro-text" tabindex="0">
+                    The U.S. Census Bureau’s economic indicator surveys provide monthly and quarterly data that are timely,
+                    reliable, and offer comprehensive measures of the U.S. economy. These surveys provide a variety of
+                    statistics covering construction, housing, international trade, retail trade, wholesale trade, services
+                    and manufacturing. The survey data provide measures of the economic activity that allows analysis of economic
+                    performance and inform business investment and policy decisions. For information on the reliability and use of
+                    the data, including important notes on estimation and sampling variance, seasonal adjustment, and measures of
+                    sampling variability, please visit each program’s methodology page linked below.
+                </p>
+            </div><!--ebr__text-area-->
+
+        </div><!--ebr__intro-container-->
+    </section>
+
+    
+    <section class="envelope marTop-32">
+        <div class="ebr__controls__grid ">
+
+            <div class="ebr__controls__item-left">
+                <div class="views-container">
+                    <button class="tab" id="tab1Button" data-tab="tab1" aria-controls="tab1" aria-label="Graph View">
+                        <svg xmlns="http://www.w3.org/2000/svg" id="graphic-view-icon" viewBox="0 0 50 58" width="40" height="48" aria-hidden="true">
+                            <path class="icon" d="M2.4 2.4h45.1v53.2H2.4zM10.3 2.4v53.2M43.4 2.4 27.3 55.6" />
+                        </svg>
+                        <div class="pad-l10">Graph View</div>
+                    </button>
+
+                    <button class="tab" id="tab2Button" data-tab="tab2" aria-controls="tab2" aria-label="Table View">
+                        <svg xmlns="http://www.w3.org/2000/svg" id="table-view-icon" viewBox="0 0 50 58" width="40" height="48" aria-hidden="true">
+                            <path class="icon" d="M2.4 2.4h45.1v53.2H2.4zM17.1 2.4v53.2M33 2.4v53.2M47.6 16.5H2.4M47.3 30.2H2.1M47.2 43.3H2" />
+                        </svg>
+                        <div class="pad-l10">Table View</div>
+                    </button>
+
+                </div><!--views-container-->
+            </div><!--left-item-->
+
+            
+            <div class="ebr__controls__item-right">
+             <fieldset class="ebr__legend-box">
+              <h4 class="ebr__legend-title">Categories</h4>
+                    <div class="ebr__legend-cssGrid">
+
+                        <div class="business-legend">
+                            <div class="ebr__legend__inner-child-grid">
+                                <div class="ebr__legend__inner-child-left">
+                                    <svg class="ebr__legend__symbol" xmlns="http://www.w3.org/2000/svg" id="business-legend" viewBox="0 0 55 55" aria-hidden="true">
+                                        <path class="bus__legend-dark" d="M1.6 9.9H45v43.4H1.6z" />
+                                        <path class="bus__legend-light" d="M10 1.7h43.4v43.4H10z" />
+                                    </svg>
+                                </div><!--left-child-->
+                                <h5 class="ebr__legend__inner-child-right">Business Profits & Formations</h5>
+                            </div><!--grid-->
+                        </div><!--business-legend-->
+
+                        <div class="consumer-legend">
+                            <div class="ebr__legend__inner-child-grid">
+                                <div class="ebr__legend__inner-child-left">
+                                    <svg class="ebr__legend__symbol" xmlns="http://www.w3.org/2000/svg" id="consumer-spending-legend" viewBox="0 0 55 55" aria-hidden="true">
+                                        <path class="spe__legend-dark" d="M1.6 9.9H45v43.4H1.6z" />
+                                        <path class="spe__legend-light" d="M10 1.7h43.4v43.4H10z" />
+                                    </svg>
+                                </div><!--left-->
+                                <h5 class="ebr__legend__inner-child-right">Consumer Spending</h5>
+                            </div><!--grid-->
+                        </div><!--consumer-legend-->
+
+                        <div class="inventory-legend">
+                            <div class="ebr__legend__inner-child-grid">
+                                <div class="ebr__legend__inner-child-left">
+                                    <svg class="ebr__legend__symbol" xmlns="http://www.w3.org/2000/svg" id="inventory-legend" viewBox="0 0 55 55" aria-hidden="true">
+                                        <path class="inv__legend-dark" d="M1.6 9.9H45v43.4H1.6z" />
+                                        <path class="inv__legend-light" d="M10 1.7h43.4v43.4H10z" />
+                                    </svg>
+                                </div><!--left-->
+                                <h5 class="ebr__legend__inner-child-right">Inventories</h5>
+                            </div><!--grid-->
+                        </div><!--inventory-legend-->
+
+                        <div class="manufacture-legend">
+                            <div class="ebr__legend__inner-child-grid">
+                                <div class="ebr__legend__inner-child-left">
+                                    <svg class="ebr__legend__symbol" xmlns="http://www.w3.org/2000/svg" id="manufacturing-legend" viewBox="0 0 55 55" aria-hidden="true">
+                                        <path class="man__legend-dark" d="M1.6 9.9H45v43.4H1.6z" />
+                                        <path class="man__legend-light" d="M10 1.7h43.4v43.4H10z" />
+                                    </svg>
+                                </div><!--left-->
+                                <h5 class="ebr__legend__inner-child-right">Manufacturing</h5>
+                            </div><!--grid-->
+                        </div><!--manufacture-legend-->
+
+                        <div class="construction-legend">
+                            <div class="ebr__legend__inner-child-grid">
+                                <div class="ebr__legend__inner-child-left">
+                                    <svg class="ebr__legend__symbol" xmlns="http://www.w3.org/2000/svg" id="construction-legend" viewBox="0 0 55 55" aria-hidden="true">
+                                        <path class="con__legend-dark" d="M1.6 9.9H45v43.4H1.6z" />
+                                        <path class="con__legend-light" d="M10 1.7h43.4v43.4H10z" />
+                                    </svg>
+                                </div><!--left-->
+                                <h5 class="ebr__legend__inner-child-right">Construction & Housing</h5>
+                            </div><!--grid-->
+                        </div><!--construction-legend-->
+
+                        <div class="trade-legend">
+                            <div class="ebr__legend__inner-child-grid">
+                                <div class="ebr__legend__inner-child-left">
+                                    <svg class="ebr__legend__symbol" xmlns="http://www.w3.org/2000/svg" id="trade-legend" viewBox="0 0 55 55" aria-hidden="true">
+                                        <path class="tra__legend-dark" d="M1.6 9.9H45v43.4H1.6z" />
+                                        <path class="tra__legend-light" d="M10 1.7h43.4v43.4H10z" />
+                                    </svg>
+                                </div><!--left-->
+                                <h5 class="ebr__legend__inner-child-right">International Trade</h5>
+                            </div><!--grid-->
+                        </div><!--trade-legend-->
+
+                    </div><!--cssGrid-->
+                </fieldset><!--legend-box-->
+
+            </div><!--ebr__controls__item-right-->
+            
+
+        </div><!--ebr__controls__grid-->
+    </section>
+
+    <div class="tab-content" id="tab1" role="tabpanel" aria-labelledby="tab1Button">
+
+        <!--graph view-->
+        <section class="ebr-main-section">
+            <h2 class="category-title hide">Pinned </h2>
+            <div class="pinned-sidescroller-container hide">
+                <button id="pin-side-scroller-btn-left" aria-label="Scroll left">❮</button>
+                <div class="wrapper pinned-sideScrolling-wrapper hide"></div>
+                <button id="pin-side-scroller-btn-right" aria-label="Scroll right">❯</button>
+            </div>
+        </section>
+
+    </div><!--tab1-->
+
+    <div class="tab-content" id="tab2" role="tabpanel" aria-labelledby="tab2Button">
+
+        <div role="table" aria-label="Economic Indicators table" aria-rowcount="19" class="envelope marTop-32">
+            <div role="row" class="th__header-row">
+                <div role="columnheader" class="th__color-id-blank"></div>
+                <div role="columnheader" class="th__indicator-name">Indicators</div>
+                <div role="columnheader" class="th__release-date">Releases</div>
+                <div role="columnheader" class="th__current-period">Current Period</div>
+                <div role="columnheader" class="th__comparison-period">Prior Period</div>
+                <div role="columnheader" class="th__more-view"></div>
+                <div role="columnheader" class="th__action-area">Actions</div>
+            </div>
+            <div class="table-view-container"></div>
+        </div>
+
+    </div><!--tab2-->
+
+    
+    <section class="preFooter">
+        <p class="prefooter-text-container">
+            All estimates are seasonally adjusted except for the Rental Vacancy Rate, Home Ownership Rate, Retailer Quarterly Profits,
+            and Manufacturing Quarterly Profits. None of the estimates are adjusted for price changes.
+        </p>
+        <br>
+        <p class="pushed-margins">
+            <span class="symbols-explained-first">*</span> The 90% confidence interval includes zero. The Census Bureau
+            does not have sufficient statistical evidence to conclude that the actual change is different from zero.
+        </p>
+        <p class="pushed-margins">
+            <span class="symbols-explained">&#9675;</span> Statistical significance is not applicable or not measurable
+            for these surveys. The Manufacturers' Shipments, Inventories and Orders estimates are not based on a
+            probability sample, so we can neither measure the sampling error of these estimates nor compute confidence
+            intervals. For Homeownership Rate and Rental Vacancy Rate, this value has not been tested for statistical significance.
+        </p>
+        <p class="pushed-margins">
+            <span class="symbols-explained-last">(r)</span> Revised.
+        </p>
+        <br>
+        <p class="prefooter-text-container">
+            This symbol <img src="./econ_assets/economic_indicators/svg/non-gov-mini-icon.svg" alt="leaving government website icon" width="24px" height="24px" />
+            indicates a link to a non-government web site. Our linking to these sites does not constitute an endorsement of any products, services or the
+            information found on them. Once you link to another site you are subject to the policies of the new site.
+        </p>
+        <br><br>
+        <p class="prefooter-text-container">
+            Excel or <img src="./econ_assets/economic_indicators/svg/excel-mini-icon.svg" alt="excel mini icon" width="27px" height="27px" />
+            indicate a document is in the Microsoft® Excel® Spreadsheet Format (XLSX).
+            To view the file, you will need the
+            <a 
+             href="https://learn.microsoft.com/en-us/office/troubleshoot/excel/get-latest-excel-viewer">
+             Microsoft® Excel® Viewer 
+             <img src="./econ_assets/economic_indicators/svg/non-gov-mini-icon.svg" alt="leaving government website icon" width="24px" height="24px" />
+            </a>
+            available for free from Microsoft®.
+        </p>
+        <br>
+    </section>
+    
+
+ </section>
+
+    <section class="usa-banner" aria-label="Official government website">
+    <div class="usa-accordion">
+        <header class="usa-banner__header custom">
+            <div class="usa-banner__inner custom" style="max-width: 100%;flex-direction: column; padding-left: 0rem;">
+                <button class="usa-accordion__button usa-banner__button" aria-expanded="false" aria-controls="gov-banner-default2" style="cursor: pointer; font-size:  0.85rem; font-family: 'Roboto Condensed',sans-serif;">
+                    <span class="usa-banner__button-text">Acceptable Use Policy</span>
+                </button>
+            </div>
+        </header>
+        <div class="usa-banner__content usa-accordion__content" id="gov-banner-default2" hidden="">
+            <div class="grid-row grid-gap-lg" style="font-family: 'Roboto Condensed',sans-serif;">
+                <p>The U.S. Census Bureau is committed to providing high quality data in a prompt and efficient manner to our customers. Automated retrieval programs (commonly called "robots" or "bots") have caused delays that can negatively impact other customers' timely access to information. Therefore, excessive robot activity on Census websites is prohibited.</p>
+
+                <p>The U.S. Census Bureau blocks robot activity considered excessive, malicious, or degrading service to others in any way.  For example, robots attempting to access or download survey information multiple times per second will be limited. Also, Robots using an IP address (for example, 146.142.xx.xx) instead of the official Census URL (such as www.census.gov or data.census.gov) may not receive data promptly at prescribed times. The U.S. Census Bureau reserves the right to block robot activity missing owner information. Please note that blocking and rate limiting may occur in real time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- START CB Footer - Last Revised: 10/04/2022 -->
+<!-- Responsive Version -->
+<!DOCTYPE html>
+<head>
+<meta content="width=device-width, initial-scale=1" name="viewport" />
+<link rel="stylesheet" href="https://www.census.gov/main/css/font-awesome-4.7.0/css/font-awesome.min.css">
+<!--  <link rel="stylesheet" type="text/css" href="//www.census.gov/main/css/bootstrap-4.3.1.min.css">-->
+<link rel="stylesheet" type="text/css" href="https://www.census.gov/main/css/new_footer.css">
+
+
+<!-- <script src="//www.census.gov/main/javascript/jquery-3.0.0/jquery.min.js"></script>
+<script src="//www.census.gov/main/javascript/bootstrap-4.3.1/bootstrap.min.js"></script>-->
+
+<style>
+
+@media only screen and (max-width: 700px) {
+    .val {
+    width: 100%;
+    margin: auto 0;    
+}
+
+a{
+font-size: small;
+}
+
+.foot_bottom_links{
+width: 100%;
+
+text-align:left;
+}
+
+}
+
+hr.foot-line {
+margin-bottom: 10px;
+}
+
+
+
+</style>
+
+</head>
+        
+        <footer class="footer container-fluid">
+   <div class="row">
+  
+    <div class="grid_footer_links cf">
+   
+
+        <div class="foot_bottom">
+            <div class="foot_bottom_links">
+            
+                <div class="footerbottom">
+                
+                 
+                <div class="val">
+					<a class="foot_bottom_socialLinks" href="https://www.census.gov/about/contact-us/social_media.html">CONNECT WITH US</a>
+                    <a class="social-icon" href="https://www.facebook.com/uscensusbureau"><i class="fa fa-facebook"></i></a>
+                    <a class="social-icon" href="https://twitter.com/uscensusbureau"><i class="fa fa-twitter"></i></a>
+                    <a class="social-icon" href="https://www.linkedin.com/company/us-census-bureau"><i class="fa fa-linkedin"></i></a>
+                    <a class="social-icon" href="https://www.youtube.com/user/uscensusbureau"><i class="fa fa-youtube"></i></a>
+                    <a class="social-icon" href="https://www.instagram.com/uscensusbureau/"><i class="fa fa-instagram"></i></a>
+                    <!-- <i class="foot_bottom_socialLinks" href="https://public.govdelivery.com/accounts/USCENSUS/subscriber/new" target="_blank"><img src="//www.census.gov/main/img/Mail_White.svg" alt="Email Updates logo" title="Email Updates"/></i> -->
+</div>
+
+<div class="val">
+                    <ul class="legal-menu">
+                    <li><a href="https://www.census.gov/quality/">Information Quality</a></li>
+                    <li><a href="https://www.census.gov/datalinkage/">Data Linkage Infrastructure</a></li>
+                    <li><a href="https://www.census.gov/privacy/">Data Protection and Privacy Policy</a></li>
+                    <li><a href="https://www.census.gov/about/policies/privacy/privacy-policy.html#accessibility">Accessibility</a></li>      
+                    <li><a href="https://www.census.gov/foia/">FOIA</a></li>
+                    <li><a href="https://www.oig.doc.gov/Pages/default.aspx">Inspector General</a></li>
+                    <li><a href="https://www.commerce.gov/cr/reports-and-resources/no-fear-act">No FEAR Act</a></li>
+                    <li><a href="https://www.commerce.gov/">U.S. Department of Commerce</a></li>
+                    <li><a href="https://www.usa.gov/">USA.gov</a></li>
+                        
+                    </ul>
+                   
+                   </div>
+                   <hr class="foot-line">
+                   <p class="foot_bottom_tagline">Measuring America's People, Places, and Economy</p>
+                   </div> 
+                </div> <!-- end class=footerbotom -->
+            </div> <!-- end class=foot_bottom_links -->
+        </div> <!-- end class=grid_footer_links -->
+    </div>
+</footer> <!-- end class=footer -->
+
+</html>
+
+    <!--<span class="collapse">2026</pan>-->
+    <script type="text/javascript" src="econ_assets/economic_indicators/js/d3.v7.min.js"></script>
+    <script>
+        let g_cidrOutput = {"MRTSADV":{"import_file":"undefined","programAnnotation":"Advance Retail Inventories","programName":"Advance Monthly Retail Inventories","indicatorAnnotation":"","indicatorName":"Advance Economic Indicator Report: Retail Inventories","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"893.2","compValue":"886.2","statPeriod":"October 2026","change":"0.8","comparisonStatPeriod":"September 2026","confidenceIntervals":"0.2","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 27th, 2026","relTime":"10:00:00","brTitle":"Advance Retail Inventories","brHighlight":"October 2026 end-of-month inventories were $893.2 billion, up 0.8 percent (+\/-0.2 percent) from last month.","nextRelDate":"December 28th, 2026","brPrevVal":"+0.7","brPrevValRevised":"true","brCurrVal":"+0.8","jbondId":"hedde003","anchor":"adv_mrts","lastUpdated":"1795782627","unitsOfMeasure":"BLN$","changeUnit":"PCTCHGINV","brUnit":"PCTCHGINV","UnitLabel":"% change in inventories","pdf_link":"\/econ\/indicators\/advance_report.pdf","xls_link":"\/econ\/indicators\/tab2adv.xlsx","rss_link":"\/economic-indicators\/adv_mrts.xml","chart_link":"\/econ\/currentdata\/?programCode=MRTSADV","title_link":"\/econ\/indicators\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=MRTSADV","chartAdj":"true"},"FTDADV":{"import_file":"undefined","programAnnotation":"Advance International Trade Deficit in Goods","programName":"Advance U.S. International Trade in Goods","indicatorAnnotation":"Deficit","indicatorName":"Advance Economic Indicator Report: U.S. International Trade in Goods","displaySymbol":"increase nostat","compDisplaySymbol":"increase nostat","value":"149.5","compValue":"135.1","statPeriod":"October 2026","change":"10.7","comparisonStatPeriod":"September 2026","confidenceIntervals":"n\/a","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 27th, 2026","relTime":"09:30:00","brTitle":"Advance International Trade Deficit in Goods","brHighlight":"The advance international trade deficit in goods increased to $149.5 billion in October from $135.1 billion in September as imports increased more than exports.","nextRelDate":"December 28th, 2026","brPrevVal":"2.2\u00b0","brPrevValRevised":"false","brCurrVal":"10.7\u00b0","jbondId":"jindr001","anchor":"adv_intl_trade","lastUpdated":"1795782664","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/econ\/indicators\/advance_report.pdf","xls_link":"\/econ\/indicators\/tab1adv.xlsx","rss_link":"\/economic-indicators\/adv_intl_trade.xml","chart_link":"\/econ\/currentdata\/?programCode=FTDADV","title_link":"\/econ\/indicators\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=FTDADV","chartAdj":"true"},"MWTSADV":{"import_file":"undefined","programAnnotation":"Advance Wholesale Inventories","programName":"Advance Monthly Wholesale Inventories","indicatorAnnotation":"","indicatorName":"Advance Economic Indicator Report: Wholesale Inventories","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"1023.4","compValue":"1014.3","statPeriod":"October 2026","change":"0.9","comparisonStatPeriod":"September 2026","confidenceIntervals":"0.4","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 27th, 2026","relTime":"08:30:00","brTitle":"Advance Wholesale Inventories","brHighlight":"October end-of-month inventories were $1,023.4 billion, up 0.9 percent (+\/- 0.4 percent) from last month.","nextRelDate":"December 28th, 2026","brPrevVal":"+0.8","brPrevValRevised":"true","brCurrVal":"+0.9","jbondId":"nicke015","anchor":"adv_mwts","lastUpdated":"1795782629","unitsOfMeasure":"BLN$","changeUnit":"PCTCHGINV","brUnit":"PCTCHGINV","UnitLabel":"% change in inventories","pdf_link":"\/econ\/indicators\/advance_report.pdf","xls_link":"\/econ\/indicators\/tab2adv.xlsx","rss_link":"\/economic-indicators\/adv_mwts.xml","chart_link":"\/econ\/currentdata\/?programCode=MWTSADV","title_link":"\/econ\/indicators\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=MWTSADV","chartAdj":"true"},"RESSALES":{"import_file":"undefined","programAnnotation":"New Single-Family Houses Sold","programName":"New Residential Sales","indicatorAnnotation":"Single-family houses","indicatorName":"Sales of new single-family houses (seasonally adjusted annual rate)","displaySymbol":"increase notsig","compDisplaySymbol":"decrease notsig","value":"701000","compValue":"614000","statPeriod":"October 2026","change":"+14.2","comparisonStatPeriod":"September 2026","confidenceIntervals":"22.6","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"A","periodicity":"M","relDate":"November 25th, 2026","relTime":"11:00:00","brTitle":"New Single-Family Houses Sold","brHighlight":"Sales of new single-family houses in October 2026 were at a seasonally adjusted annual rate of 701,000.  This is 14.2 percent (+\/- 22.6%)* above the revised September 2026 estimate of 614,000.","nextRelDate":"December 23rd, 2026","brPrevVal":"-9.7*","brPrevValRevised":"true","brCurrVal":"+14.2*","jbondId":"coope322","anchor":"home_sales","lastUpdated":"1795615519","unitsOfMeasure":"UNITS","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/construction\/nrs\/pdf\/newressales.pdf","xls_link":"\/construction\/nrs\/xls\/newressales.xlsx","rss_link":"\/economic-indicators\/home_sales.xml","chart_link":"\/econ\/currentdata\/?programCode=RESSALES","title_link":"\/construction\/nrs\/","historic_opt_url":"econ\/currentdata\/?programCode=RESSALES","chartAdj":"true"},"M3ADV":{"import_file":"undefined","programAnnotation":"Advance New Orders for Manufactured Durable Goods","programName":"Advance Report on Durable Goods Manufacturers' Shipments, Inventories, and Orders","indicatorAnnotation":"New Orders","indicatorName":"New orders for manufactured durable goods (seasonally adjusted)","displaySymbol":"increase nostat","compDisplaySymbol":"increase nostat","value":"346.7","compValue":"345.9","statPeriod":"October 2026","change":"+0.2","comparisonStatPeriod":"September 2026","confidenceIntervals":"","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 25th, 2026","relTime":"14:45:00","brTitle":"Advance New Orders for Manufactured Durable Goods","brHighlight":"New orders for manufactured durable goods in October, up seven of the last eight months, increased $0.8 billion or 0.2 percent to $346.7 billion.","nextRelDate":"December 23rd, 2026","brPrevVal":"+2.0\u00b0","brPrevValRevised":"true","brCurrVal":"+0.2\u00b0","jbondId":"gold0306","anchor":"durable_goods","lastUpdated":"1795610050","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/manufacturing\/m3\/adv\/pdf\/durgd.pdf","xls_link":"\/manufacturing\/m3\/adv\/NewPressText.xlsx","rss_link":"\/economic-indicators\/durable_goods.xml","chart_link":"\/econ\/currentdata\/?programCode=M3ADV","title_link":"\/manufacturing\/m3\/","historic_opt_url":"econ\/currentdata\/?programCode=M3ADV","chartAdj":"true"},"QSS":{"import_file":"undefined","programAnnotation":"Quarterly Selected Services Revenue - Advance Report","programName":"Quarterly Services Survey","indicatorAnnotation":"Advance Report","indicatorName":"Selected services total revenue (seasonally adjusted)","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"6531.3","compValue":"6468.6","statPeriod":"3rd Quarter 2026","change":"+1.0","comparisonStatPeriod":"2nd Quarter 2026","confidenceIntervals":"0.4","priorCompStatPeriod":"1st Quarter 2026","seasonallyAdjusted":"P","periodicity":"Q","relDate":"November 19th, 2026","relTime":"14:00:00","brTitle":"Quarterly Selected Services Revenue - Advance Report","brHighlight":"Advance U.S. selected services total revenue for the third quarter of 2026, adjusted for seasonal variation but not for price changes, was $6,531.3 billion, an increase of 1.0 percent (+\/- 0.4 percent) from the second quarter of 2026 and up 6.5 percent (+\/- 0.6 percent) from the third quarter of 2025.","nextRelDate":"December 10th, 2026","brPrevVal":"+3.0","brPrevValRevised":"true","brCurrVal":"+1.0","jbondId":"ferna339","anchor":"esbr075","lastUpdated":"1795096948","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/services\/qss\/qss-current.pdf","xls_link":"\/services\/qss\/qss-current.xlsx","rss_link":"\/economic-indicators\/esbr075.xml","chart_link":"\/econ\/currentdata\/?programCode=QSS","title_link":"\/services\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=QSS","chartAdj":"true"},"RESCONST":{"import_file":"undefined","programAnnotation":"Housing Starts","programName":"New Residential Construction","indicatorAnnotation":"Housing starts","indicatorName":"Privately-owned housing starts (seasonally adjusted annual rate)","displaySymbol":"increase notsig","compDisplaySymbol":"decrease notsig","value":"1309000","compValue":"1191000","statPeriod":"October 2026","change":"+9.9","comparisonStatPeriod":"September 2026","confidenceIntervals":"16.8","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"A","periodicity":"M","relDate":"November 18th, 2026","relTime":"14:00:00","brTitle":"Housing Starts","brHighlight":"Privately-owned housing starts in October 2026 were at a seasonally adjusted annual rate of 1,309,000.  This is 9.9 percent (+\/- 16.8%)* above the revised September 2026 estimate of 1,191,000.","nextRelDate":"December 17th, 2026","brPrevVal":"-7.0*","brPrevValRevised":"true","brCurrVal":"+9.9*","jbondId":"coope322","anchor":"housing_starts","lastUpdated":"1795005474","unitsOfMeasure":"UNITS","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/construction\/nrc\/pdf\/newresconst.pdf","xls_link":"\/construction\/nrc\/xls\/newresconst.xlsx","rss_link":"\/economic-indicators\/housing_starts.xml","chart_link":"\/econ\/currentdata\/?programCode=RESCONST","title_link":"\/construction\/nrc\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=RESCONST","chartAdj":"true"},"MTIS":{"import_file":"undefined","programAnnotation":"Business Inventories","programName":"Manufacturing and Trade Inventories and Sales","indicatorAnnotation":"","indicatorName":"Total business inventories (seasonally adjusted)","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"2873.4","compValue":"2858.9","statPeriod":"September 2026","change":"0.5","comparisonStatPeriod":"August 2026","confidenceIntervals":"0.1","priorCompStatPeriod":"July 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 17th, 2026","relTime":"10:00:00","brTitle":"Business Inventories","brHighlight":"U.S. total business end-of-month inventories for September 2026 were $2,873.4 billion, up 0.5 percent (+\/- 0.1 percent) from last month. U.S. total business sales were $2,162.5 billion, up 1.8 percent (+\/- 0.2 percent) from last month.","nextRelDate":"December 16th, 2026","brPrevVal":"+0.4","brPrevValRevised":"true","brCurrVal":"+0.5","jbondId":"nicke015","anchor":"business_sales","lastUpdated":"1794924028","unitsOfMeasure":"BLN$","changeUnit":"PCTCHGINV","brUnit":"PCTCHGINV","UnitLabel":"% change in inventories","pdf_link":"\/mtis\/www\/data\/pdf\/mtis_current.pdf","xls_link":"\/mtis\/www\/mtis_current.xlsx","rss_link":"\/economic-indicators\/business_sales.xml","chart_link":"\/econ\/currentdata\/?programCode=MTIS","title_link":"\/mtis\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=MTIS","chartAdj":"true"},"MARTS":{"import_file":"undefined","programAnnotation":"Advance Retail and Food Services Sales","programName":"Advance Monthly Sales for Retail and Food Services","indicatorAnnotation":"","indicatorName":"Retail and food service sales (seasonally adjusted)","displaySymbol":"increase notsig","compDisplaySymbol":"increase sig","value":"748.2","compValue":"746.6","statPeriod":"October 2026","change":"+0.2","comparisonStatPeriod":"September 2026","confidenceIntervals":"0.4","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 17th, 2026","relTime":"14:00:00","brTitle":"Advance Retail and Food Services Sales","brHighlight":"U.S. retail and food services sales for October 2026 were $748.2 billion, up 0.2 percent (+\/-0.4 percent)* from the previous month.","nextRelDate":"December 16th, 2026","brPrevVal":"+0.8","brPrevValRevised":"true","brCurrVal":"+0.2*","jbondId":"perea002","anchor":"retail_sales","lastUpdated":"1794918685","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/retail\/marts\/www\/marts_current.pdf","xls_link":"\/retail\/marts\/www\/marts_current.xlsx","rss_link":"\/economic-indicators\/retail_sales.xml","chart_link":"\/econ\/currentdata\/?programCode=MARTS","title_link":"\/retail\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=MARTS","chartAdj":"true"},"BFS":{"import_file":"undefined","programAnnotation":"Business Applications","programName":"Business Formation Statistics","indicatorAnnotation":"Applications","indicatorName":"Total Business Applications","displaySymbol":"decrease nostat","compDisplaySymbol":"increase nostat","value":"501609","compValue":"533637","statPeriod":"October 2026","change":"-6.0","comparisonStatPeriod":"September 2026","confidenceIntervals":"n\/a","priorCompStatPeriod":"August 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 12th, 2026","relTime":"11:45:00","brTitle":"Business Applications","brHighlight":"Total U.S. Business Applications were 501,609 in October 2026, down 6.0% from September 2026.","nextRelDate":"December 11th, 2026","brPrevVal":"+0.6\u00b0","brPrevValRevised":"true","brCurrVal":"-6.0\u00b0","jbondId":"butle397","anchor":"bfs","lastUpdated":"1794492109","unitsOfMeasure":"UNITS","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/econ\/bfs\/pdf\/bfs_current.pdf","xls_link":"\/econ\/bfs\/xlsx\/business_applications.xlsx","rss_link":"\/economic-indicators\/bfs.xml","chart_link":"\/econ\/currentdata\/?programCode=BFS","title_link":"\/econ\/bfs\/","historic_opt_url":"econ\/currentdata\/?programCode=BFS","chartAdj":"true"},"MWTS":{"import_file":"undefined","programAnnotation":"Wholesale Inventories","programName":"Monthly Wholesale Trade","indicatorAnnotation":"","indicatorName":"Inventories of wholesale distributors (seasonally adjusted)","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"1013.1","compValue":"1006.2","statPeriod":"September 2026","change":"0.7","comparisonStatPeriod":"August 2026","confidenceIntervals":"0.2","priorCompStatPeriod":"July 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 9th, 2026","relTime":"10:00:00","brTitle":"Wholesale Inventories","brHighlight":"September 2026 sales of merchant wholesalers were $840.1 billion, up 2.8 percent (+\/- 0.4 percent) from last month. End-of-month inventories were $1,013.1 billion, up 0.7 percent (+\/- 0.2 percent) from last month.","nextRelDate":"December 9th, 2026","brPrevVal":"+0.6","brPrevValRevised":"true","brCurrVal":"+0.7","jbondId":"nicke015","anchor":"wholesale","lastUpdated":"1794232832","unitsOfMeasure":"BLN$","changeUnit":"PCTCHGINV","brUnit":"PCTCHGINV","UnitLabel":"% change in inventories","pdf_link":"\/wholesale\/pdf\/mwts\/currentwhl.pdf","xls_link":"\/wholesale\/xls\/mwts\/currentwhl.xlsx","rss_link":"\/economic-indicators\/wholesale.xml","chart_link":"\/econ\/currentdata\/?programCode=MWTS","title_link":"\/wholesale\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=MWTS","chartAdj":"true"},"FTD":{"import_file":"undefined","programAnnotation":"International Trade Deficit in Goods & Services","programName":"U.S. International Trade in Goods and Services","indicatorAnnotation":"Deficit","indicatorName":"Trade deficit in goods and services (seasonally adjusted)","displaySymbol":"decrease nostat","compDisplaySymbol":"increase nostat","value":"105.0","compValue":"105.7","statPeriod":"September 2026","change":"-0.7","comparisonStatPeriod":"August 2026","confidenceIntervals":"n\/a","priorCompStatPeriod":"July 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 4th, 2026","relTime":"10:42:00","brTitle":"International Trade Deficit in Goods & Services","brHighlight":"The nation's international trade deficit in goods and services decreased to $105.0 billion in September from $105.7 billion in August (revised), as exports increased more than imports.","nextRelDate":"December 8th, 2026","brPrevVal":"13.9\u00b0","brPrevValRevised":"true","brCurrVal":"-0.7\u00b0","jbondId":"jindr001","anchor":"intl_trade","lastUpdated":"1793795426","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/foreign-trade\/Press-Release\/current_press_release\/ft900.pdf","xls_link":"\/foreign-trade\/Press-Release\/current_press_release\/ft900xlsx.zip","rss_link":"\/economic-indicators\/intl_trade.xml","chart_link":"\/econ\/currentdata\/?programCode=FTD","title_link":"\/foreign-trade\/index.html","historic_opt_url":"econ\/currentdata\/?programCode=FTD","chartAdj":"true"},"M3":{"import_file":"undefined","programAnnotation":"New Orders for Manufactured Goods","programName":"Manufacturers' Shipments, Inventories, and Orders","indicatorAnnotation":"New Orders","indicatorName":"New orders for manufactured goods (seasonally adjusted)","displaySymbol":"increase nostat","compDisplaySymbol":"increase nostat","value":"677.2","compValue":"665.0","statPeriod":"September 2026","change":"+1.8","comparisonStatPeriod":"August 2026","confidenceIntervals":"0","priorCompStatPeriod":"July 2026","seasonallyAdjusted":"P","periodicity":"M","relDate":"November 3rd, 2026","relTime":"14:45:00","brTitle":"New Orders for Manufactured Goods","brHighlight":"New orders for manufactured goods in September, up three consecutive months, increased $12.2 billion or 1.8 percent to $677.2 billion.","nextRelDate":"December 3rd, 2026","brPrevVal":"+0.3\u00b0","brPrevValRevised":"true","brCurrVal":"+1.8\u00b0","jbondId":"scarl303","anchor":"mfg_orders","lastUpdated":"1793714581","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/manufacturing\/m3\/prel\/pdf\/s-i-o.pdf","xls_link":"\/manufacturing\/m3\/prel\/NewPressText.xlsx","rss_link":"\/economic-indicators\/mfg_orders.xml","chart_link":"\/econ\/currentdata\/?programCode=M3","title_link":"\/manufacturing\/m3\/","historic_opt_url":"econ\/currentdata\/?programCode=M3","chartAdj":"true"},"VIP":{"import_file":"undefined","programAnnotation":"Construction Spending","programName":"Construction Spending","indicatorAnnotation":"","indicatorName":"Total construction spending (seasonally adjusted annual rate)","displaySymbol":"decrease sig","compDisplaySymbol":"increase notsig","value":"2186.1","compValue":"2227.4","statPeriod":"September 2026","change":"-1.9","comparisonStatPeriod":"August 2026","confidenceIntervals":"0.7","priorCompStatPeriod":"July 2026","seasonallyAdjusted":"A","periodicity":"M","relDate":"November 2nd, 2026","relTime":"15:30:00","brTitle":"Construction Spending","brHighlight":"Total construction spending for September 2026 ($2,186.1 billion) was 1.9 percent (+\/- 0.7 percent) below the revised August 2026 ($2,227.4 billion) estimate.","nextRelDate":"December 1st, 2026","brPrevVal":"2.0*","brPrevValRevised":"true","brCurrVal":"-1.9","jbondId":"merry302","anchor":"construction_value","lastUpdated":"1793628069","unitsOfMeasure":"BLN$","changeUnit":"PCT","brUnit":"PCTCHG","UnitLabel":"% change","pdf_link":"\/construction\/c30\/pdf\/release.pdf","xls_link":"\/construction\/c30\/xlsx\/release.xlsx","rss_link":"\/economic-indicators\/construction_value.xml","chart_link":"\/econ\/currentdata\/?programCode=VIP","title_link":"\/construction\/c30\/c30index.html","historic_opt_url":"econ\/currentdata\/?programCode=VIP","chartAdj":"true"},"RV":{"import_file":"undefined","programAnnotation":"Rental Vacancy Rate","programName":"Rental Vacancy Rate","indicatorAnnotation":"","indicatorName":"Rental Vacancy Rate","displaySymbol":"increase sig","compDisplaySymbol":"increase notsig","value":"7.6","compValue":"7.1","statPeriod":"3rd Quarter 2026","change":"+0.5","comparisonStatPeriod":"3rd Quarter 2025","confidenceIntervals":"+0.3","priorCompStatPeriod":"3rd Quarter 2024","seasonallyAdjusted":"N","periodicity":"Q","relDate":"October 28th, 2026","relTime":"11:00:00","brTitle":"Rental Vacancy Rate","brHighlight":"The rental vacancy rate of 7.6 percent was higher than the rate in the third quarter 2025. Compared to the third quarter 2025, the rental vacancy rates were higher in the Northeast and West, and they were not statistically different in the Midwest and South.","nextRelDate":"February 2nd, 2027","brPrevVal":"+0.2*","brPrevValRevised":"false","brCurrVal":"+0.5","jbondId":"butle345","anchor":"rental_vacancy","lastUpdated":"1793192615","unitsOfMeasure":"PCT","changeUnit":"%PTS","brUnit":"%PTS","UnitLabel":"% ratio","pdf_link":"\/housing\/hvs\/files\/currenthvspress.pdf","xls_link":"\/housing\/hvs\/data\/detailed_tables.html","rss_link":"\/economic-indicators\/rental_vacancy.xml","chart_link":"\/econ\/currentdata\/?programCode=RV","title_link":"\/housing\/hvs\/","historic_opt_url":"econ\/currentdata\/?programCode=HV","chartAdj":"false"},"HV":{"import_file":"undefined","programAnnotation":"Homeownership Rate","programName":"Homeownership Rate","indicatorAnnotation":"Homeownership Rate","indicatorName":"Homeownership Rate","displaySymbol":"increase notsig","compDisplaySymbol":"decrease notsig","value":"65.5","compValue":"65.3","statPeriod":"3rd Quarter 2026","change":"+0.2","comparisonStatPeriod":"3rd Quarter 2025","confidenceIntervals":"+0.6","priorCompStatPeriod":"3rd Quarter 2024","seasonallyAdjusted":"N","periodicity":"Q","relDate":"October 28th, 2026","relTime":"11:00:00","brTitle":"Homeownership Rate","brHighlight":"The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.","nextRelDate":"February 2nd, 2027","brPrevVal":"-0.3*","brPrevValRevised":"false","brCurrVal":"+0.2*","jbondId":"butle345","anchor":"homeownership","lastUpdated":"1793193961","unitsOfMeasure":"PCT","changeUnit":"%PTS","brUnit":"%PTS","UnitLabel":"% ratio","pdf_link":"\/housing\/hvs\/files\/currenthvspress.pdf","xls_link":"\/housing\/hvs\/data\/detailed_tables.html","rss_link":"\/economic-indicators\/homeownership.xml","chart_link":"\/econ\/currentdata\/?programCode=HV","title_link":"\/housing\/hvs\/","historic_opt_url":"econ\/currentdata\/?programCode=HV","chartAdj":"false"},"QFRRETAIL":{"import_file":"undefined","programAnnotation":"Retailer Quarterly Profits","programName":"Quarterly Financial Report - Retail Trade","indicatorAnnotation":"After-tax profits","indicatorName":"Not seasonally adjusted after tax profits for retail with assets greater than $50 Million ","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"112.3","compValue":"65.1","statPeriod":"2nd Quarter 2026","change":"+47.2","comparisonStatPeriod":"1st Quarter 2026","confidenceIntervals":"0.5","priorCompStatPeriod":"4th Quarter 2025","seasonallyAdjusted":"P","periodicity":"Q","relDate":"September 8th, 2026","relTime":"10:00:00","brTitle":"Retailer Quarterly Profits","brHighlight":"Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $112.3 billion for the second quarter 2026 (the 3 months ending July 31, 2026), up $47.2 (+\/- 0.5) billion from first quarter 2026 (the 3 months ending April 30, 2026).","nextRelDate":"December 7th, 2026","brPrevVal":"+1.7","brPrevValRevised":"true","brCurrVal":"+47.2","jbondId":"hurry001","anchor":"qfr_retail","lastUpdated":"1788872842","unitsOfMeasure":"BLN$","changeUnit":"BLN$","brUnit":"BLN$","UnitLabel":"$ billion","pdf_link":"\/econ\/qfr\/retail\/current\/qfr_rt.pdf","xls_link":"\/econ\/qfr\/retail\/current\/ret1.xlsx","rss_link":"\/economic-indicators\/qfr_retail.xml","chart_link":"\/econ\/currentdata\/?programCode=QFRRETAIL","title_link":"\/econ\/qfr\/","historic_opt_url":"econ\/currentdata\/?programCode=QFR","chartAdj":"false"},"QFR":{"import_file":"undefined","programAnnotation":"Manufacturing Quarterly Profits","programName":"Quarterly Financial Report - Manufacturing, Mining, Wholesale Trade, and Selected Service Industries","indicatorAnnotation":"After-tax profits","indicatorName":"Not seasonally adjusted after tax profits for manufacturing corporations","displaySymbol":"increase sig","compDisplaySymbol":"increase sig","value":"370.1","compValue":"287.3","statPeriod":"2nd Quarter 2026","change":"+82.8","comparisonStatPeriod":"1st Quarter 2026","confidenceIntervals":"1.2","priorCompStatPeriod":"4th Quarter 2025","seasonallyAdjusted":"P","periodicity":"Q","relDate":"September 8th, 2026","relTime":"10:00:00","brTitle":"Manufacturing Quarterly Profits","brHighlight":"Manufacturing corporations' not seasonally adjusted after-tax profits were $370.1 billion for the second quarter of 2026, up $82.8 (+\/- 1.2) billion from first quarter of 2026.","nextRelDate":"December 7th, 2026","brPrevVal":"+50.6","brPrevValRevised":"true","brCurrVal":"+82.8","jbondId":"hurry001","anchor":"qfr_trade","lastUpdated":"1788872655","unitsOfMeasure":"BLN$","changeUnit":"BLN$","brUnit":"BLN$","UnitLabel":"$ billion","pdf_link":"\/econ\/qfr\/mmws\/current\/qfr_mg.pdf","xls_link":"\/econ\/qfr\/mmws\/current\/mmw1.xlsx","rss_link":"\/economic-indicators\/qfr_trade.xml","chart_link":"\/econ\/currentdata\/?programCode=QFR","title_link":"\/econ\/qfr\/","historic_opt_url":"econ\/currentdata\/?programCode=QFR","chartAdj":"false"}};
+    </script>
+    <script type="text/javascript" src="econ_assets/economic_indicators/js/ebr-charts.js"></script>
+    <script type="text/javascript" src="econ_assets/economic_indicators/js/ebr-scripts.js"></script>
+
+</body>
+
+</html>

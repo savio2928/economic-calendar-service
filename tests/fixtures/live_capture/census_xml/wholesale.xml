@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/wholesale.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Monthly Wholesale Trade: Sales and Inventories</title>
+    <link>https://www.census.gov/wholesale/index.html</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Mon, 09 Nov 2026 10:00:00 -0500</pubDate>
+    <lastBuildDate>Mon, 09 Nov 2026 09:00:32 -0500</lastBuildDate>
+    <item>
+      <title>Monthly Wholesale Trade: Sales and Inventories</title>
+      <link>https://www.census.gov/wholesale/index.html</link>
+      <description><![CDATA[September 2026 sales of merchant wholesalers were $840.1 billion, up 2.8 percent (+/- 0.4 percent) from last month. End-of-month inventories were $1,013.1 billion, up 0.7 percent (+/- 0.2 percent) from last month.<p><br>September 2026: +0.7 % Change in Inventories<br>August 2026 (r): +0.6 % Change in Inventories<br></p>]]></description>
+      <guid isPermaLink="false">wholesale</guid>
+      <pubDate>Mon, 09 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

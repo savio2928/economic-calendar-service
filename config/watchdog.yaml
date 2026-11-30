@@ -1,0 +1,18 @@
+# Watchdog thresholds (all configurable). Local checks only; never fetches official sources.
+check_interval_seconds: 90
+heartbeat_stale_seconds: 180
+scheduler_stale_seconds: 180
+api_failures_before_unhealthy: 3
+disk_warning_gb: 5.0
+disk_critical_gb: 2.0
+collector_stale_hours: 26
+release_poll_stale_seconds: 120
+parser_failure_threshold: 5
+fetch_failure_threshold: 10
+restart_wait_seconds: 45
+restart_backoff_minutes:
+- 5
+- 15
+- 60
+duplicate_alert_suppress_minutes: 15
+prolonged_error_minutes: 30

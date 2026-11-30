@@ -1,0 +1,323 @@
+# Canonical event catalogue. Importance and mapping live here, not in code.
+#
+# Fields
+#   id_key        upper-case key used in event_id  (AGENCY:ID_KEY:PERIOD[:RELEASE_TYPE])
+#   name          canonical display name
+#   agency        owning agency (the official release source)
+#   importance    1..5  (5 = major market-moving)
+#   importance_by_release_type   optional override per estimate (GDP)
+#   period_type   month | quarter | meeting | release_month
+#   match         list of {source, pattern} regexes tested against the source's
+#                 own event title (case-insensitive). First match wins.
+#   unit          unit of the headline measure
+#   headline      display name for the headline measure (Benzinga-like row)
+#   actual        actual-release parser:
+#                   parser     name registered in econ_calendar.parsers
+#                   validated  real_fixture | synthetic_fixture | none
+#                 Release polling is only armed when validated == real_fixture,
+#                 unless allow_unvalidated_parsers is true in this file.
+
+allow_unvalidated_parsers: false
+
+events:
+  # ------------------------------------------------------------------ BLS
+  cpi:
+    id_key: CPI
+    name: Consumer Price Index
+    headline: Consumer Price Index MoM
+    agency: BLS
+    importance: 5
+    period_type: month
+    unit: "%"
+    match:
+      - {source: bls, pattern: '^consumer price index(?! .*(average price|research))'}
+    actual: {parser: bls_cpi, validated: real_fixture}
+
+  employment_situation:
+    id_key: EMPLOYMENT_SITUATION
+    name: Employment Situation
+    headline: Nonfarm Payrolls
+    agency: BLS
+    importance: 5
+    period_type: month
+    unit: "K"
+    match:
+      - {source: bls, pattern: '^(the )?employment situation'}
+    actual: {parser: bls_employment_situation, validated: synthetic_fixture}
+
+  ppi:
+    id_key: PPI
+    name: Producer Price Index
+    headline: Producer Price Index Final Demand MoM
+    agency: BLS
+    importance: 4
+    period_type: month
+    unit: "%"
+    match:
+      - {source: bls, pattern: '^producer price index'}
+    actual: {parser: bls_ppi, validated: synthetic_fixture}
+
+  jolts:
+    id_key: JOLTS
+    name: Job Openings and Labor Turnover Survey
+    headline: JOLTS Job Openings
+    agency: BLS
+    importance: 4
+    period_type: month
+    unit: "K"
+    match:
+      - {source: bls, pattern: '^job openings and labor turnover'}
+    actual: {parser: bls_jolts, validated: synthetic_fixture}
+
+  employment_cost_index:
+    id_key: ECI
+    name: Employment Cost Index
+    headline: Employment Cost Index QoQ
+    agency: BLS
+    importance: 4
+    period_type: quarter
+    unit: "%"
+    match:
+      - {source: bls, pattern: '^employment cost index'}
+    actual: {parser: none, validated: none}
+
+  productivity_costs:
+    id_key: PRODUCTIVITY_COSTS
+    name: Productivity and Costs
+    headline: Nonfarm Productivity QoQ
+    agency: BLS
+    importance: 3
+    period_type: quarter
+    unit: "%"
+    match:
+      - {source: bls, pattern: '^productivity and costs'}
+    actual: {parser: none, validated: none}
+
+  import_export_prices:
+    id_key: IMPORT_EXPORT_PRICES
+    name: U.S. Import and Export Price Indexes
+    headline: Import Price Index MoM
+    agency: BLS
+    importance: 3
+    period_type: month
+    unit: "%"
+    match:
+      - {source: bls, pattern: 'import and export price indexes'}
+    actual: {parser: none, validated: none}
+
+  # ------------------------------------------------------------------ BEA
+  gdp:
+    id_key: GDP
+    name: Gross Domestic Product
+    headline: Real GDP QoQ SAAR
+    agency: BEA
+    importance: 4
+    importance_by_release_type: {ADVANCE: 5, SECOND: 4, THIRD: 4, UPDATED: 3}
+    period_type: quarter
+    unit: "%"
+    match:
+      - {source: bea, pattern: '^(gdp|gross domestic product)\b(?! by (county|state))(?!.*by county)'}
+    actual: {parser: bea_gdp, validated: real_fixture}
+
+  personal_income_outlays:
+    id_key: PERSONAL_INCOME_OUTLAYS
+    name: Personal Income and Outlays (PCE)
+    headline: PCE Price Index MoM
+    agency: BEA
+    importance: 5
+    period_type: month
+    unit: "%"
+    match:
+      - {source: bea, pattern: '^personal income and outlays'}
+    actual: {parser: bea_personal_income_outlays, validated: real_fixture}
+
+  international_trade:
+    # Joint BEA/Census release; BEA is the owning release source. Census lists
+    # it too, which gives an independent official schedule cross-check.
+    id_key: INTERNATIONAL_TRADE
+    name: U.S. International Trade in Goods and Services
+    headline: Trade Balance
+    agency: BEA
+    importance: 3
+    period_type: month
+    unit: "$B"
+    match:
+      - {source: bea, pattern: '^u\.s\. international trade in goods and services, (?!annual update$)'}
+      - {source: census, pattern: '^u\.s\. international trade in goods and services$'}
+    actual: {parser: none, validated: none}
+
+  # --------------------------------------------------------------- Census
+  retail_sales:
+    id_key: RETAIL_SALES
+    name: Advance Monthly Sales for Retail and Food Services
+    headline: Retail Sales MoM
+    agency: CENSUS
+    importance: 4
+    period_type: month
+    unit: "%"
+    census_rss: retail_sales
+    match:
+      - {source: census, pattern: '^advance monthly sales for retail and food services'}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  housing_starts:
+    id_key: NEW_RESIDENTIAL_CONSTRUCTION
+    name: New Residential Construction (Housing Starts / Building Permits)
+    headline: Housing Starts MoM
+    agency: CENSUS
+    importance: 4
+    period_type: month
+    unit: "%"
+    census_rss: housing_starts
+    match:
+      - {source: census, pattern: '^new residential construction'}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  new_home_sales:
+    id_key: NEW_RESIDENTIAL_SALES
+    name: New Residential Sales
+    headline: New Home Sales MoM
+    agency: CENSUS
+    importance: 4
+    period_type: month
+    unit: "%"
+    census_rss: home_sales
+    match:
+      - {source: census, pattern: '^new residential sales'}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  durable_goods:
+    id_key: DURABLE_GOODS
+    name: Advance Report on Durable Goods
+    headline: Durable Goods Orders MoM
+    agency: CENSUS
+    importance: 4
+    period_type: month
+    unit: "%"
+    census_rss: durable_goods
+    match:
+      - {source: census, pattern: '^advance report on durable goods'}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  construction_spending:
+    id_key: CONSTRUCTION_SPENDING
+    name: Construction Spending
+    headline: Construction Spending MoM
+    agency: CENSUS
+    importance: 3
+    period_type: month
+    unit: "%"
+    census_rss: construction_value
+    match:
+      - {source: census, pattern: '^construction spending'}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  advance_economic_indicators:
+    id_key: ADVANCE_ECONOMIC_INDICATORS
+    name: Advance Economic Indicators Report
+    headline: Advance Goods Trade Balance
+    agency: CENSUS
+    importance: 3
+    period_type: month
+    unit: "$B"
+    match:
+      - {source: census, pattern: '^advance economic indicators'}
+    actual: {parser: none, validated: none}
+
+  factory_orders:
+    id_key: FACTORY_ORDERS
+    name: Manufacturers' Shipments, Inventories and Orders (Full Report)
+    headline: Factory Orders MoM
+    agency: CENSUS
+    importance: 3
+    period_type: month
+    unit: "%"
+    census_rss: mfg_orders
+    match:
+      - {source: census, pattern: "^full report - manufacturers'? shipments"}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  business_inventories:
+    id_key: BUSINESS_INVENTORIES
+    name: Manufacturing and Trade Inventories and Sales
+    headline: Business Inventories MoM
+    agency: CENSUS
+    importance: 2
+    period_type: month
+    unit: "%"
+    census_rss: business_sales
+    match:
+      - {source: census, pattern: '^manufacturing and trade: inventories and sales'}
+    actual: {parser: census_rss, validated: real_fixture}
+
+  # ----------------------------------------------------- Federal Reserve
+  fomc_decision:
+    id_key: FOMC_DECISION
+    name: FOMC Policy Decision and Statement
+    headline: Fed Funds Target Rate (upper bound)
+    agency: FED
+    importance: 5
+    period_type: meeting
+    unit: "%"
+    match:
+      - {source: fed, pattern: '^fomc meeting$'}
+    actual: {parser: fed_fomc_statement, validated: real_fixture}
+
+  fomc_sep:
+    id_key: FOMC_SEP
+    name: FOMC Summary of Economic Projections
+    headline: FOMC Summary of Economic Projections
+    agency: FED
+    importance: 5
+    period_type: meeting
+    unit: null
+    match: []   # derived from meetings marked with * on the FOMC calendar
+    actual: {parser: none, validated: none}
+
+  fomc_press_conference:
+    id_key: FOMC_PRESS_CONFERENCE
+    name: FOMC Press Conference
+    headline: FOMC Press Conference
+    agency: FED
+    importance: 4
+    period_type: meeting
+    unit: null
+    match:
+      - {source: fed, pattern: '^fomc press conference$'}
+    actual: {parser: none, validated: none}
+
+  fomc_minutes:
+    id_key: FOMC_MINUTES
+    name: FOMC Minutes
+    headline: FOMC Minutes
+    agency: FED
+    importance: 4
+    period_type: meeting
+    unit: null
+    match:
+      - {source: fed, pattern: '^fomc minutes$'}
+    actual: {parser: fed_fomc_minutes, validated: real_fixture}
+
+  beige_book:
+    id_key: BEIGE_BOOK
+    name: Beige Book
+    headline: Beige Book
+    agency: FED
+    importance: 3
+    period_type: release_month
+    unit: null
+    match:
+      - {source: fed, pattern: '^beige book$'}
+    actual: {parser: none, validated: none}
+
+  industrial_production:
+    id_key: INDUSTRIAL_PRODUCTION
+    name: Industrial Production and Capacity Utilization (G.17)
+    headline: Industrial Production MoM
+    agency: FED
+    importance: 3
+    period_type: release_month
+    unit: "%"
+    match:
+      - {source: fed, pattern: '^g\.17 - industrial production'}
+    actual: {parser: none, validated: none}

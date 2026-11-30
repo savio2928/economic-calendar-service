@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/adv_intl_trade.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Advance U.S. International Trade in Goods</title>
+    <link>https://www.census.gov/econ/indicators/index.html</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
+    <lastBuildDate>Fri, 27 Nov 2026 07:31:04 -0500</lastBuildDate>
+    <item>
+      <title>Advance U.S. International Trade in Goods</title>
+      <link>https://www.census.gov/econ/indicators/index.html</link>
+      <description><![CDATA[The advance international trade deficit in goods increased to $149.5 billion in October from $135.1 billion in September as imports increased more than exports.<p><br>October 2026: 10.7° % Change<br>September 2026: 2.2° % Change<br></p>]]></description>
+      <guid isPermaLink="false">adv_intl_trade</guid>
+      <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

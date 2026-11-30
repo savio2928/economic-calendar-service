@@ -1,0 +1,66 @@
+# Official source endpoints and source-friendly HTTP behaviour.
+# All URLs are primary government sources. Nothing here may point to a
+# secondary/aggregator site.
+
+http:
+  timeout_seconds: 20
+  max_retries: 3
+  backoff_base_seconds: 2.0
+  backoff_max_seconds: 120.0
+  jitter_seconds: 1.0
+  # Minimum gap between two requests to the same source host (seconds).
+  # Release-window polling uses its own cadence but never goes below this.
+  default_min_interval_seconds: 1.5
+
+sources:
+  bls:
+    agency: BLS
+    host: www.bls.gov
+    min_interval_seconds: 2.0
+    schedule:
+      ics: https://www.bls.gov/schedule/news_release/bls.ics
+      fallback_html: https://www.bls.gov/schedule/
+    api:
+      url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+      min_interval_seconds: 2.0
+      # BLS API daily request limits: 500/day with a registration key,
+      # far lower without. The service stops polling when the budget is used.
+      daily_budget_with_key: 450
+      daily_budget_without_key: 20
+
+  bea:
+    agency: BEA
+    host: www.bea.gov
+    min_interval_seconds: 2.0
+    schedule:
+      current_year: https://www.bea.gov/news/schedule/full
+      next_year: https://www.bea.gov/news/schedule/next-year
+    releases:
+      index: https://www.bea.gov/news/current-releases
+      base: https://www.bea.gov
+
+  census:
+    agency: CENSUS
+    host: www.census.gov
+    min_interval_seconds: 2.0
+    schedule:
+      # {year} is filled dynamically; never hard-code the year.
+      listview: https://www.census.gov/economic-indicators/calendar-listview-{year}.html
+    releases:
+      rss_base: https://www.census.gov/economic-indicators/
+
+  fed:
+    agency: FED
+    host: www.federalreserve.gov
+    min_interval_seconds: 2.0
+    schedule:
+      fomc_calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+      calendar_index: https://www.federalreserve.gov/newsevents/calendar.htm
+      base: https://www.federalreserve.gov
+    releases:
+      statement: https://www.federalreserve.gov/newsevents/pressreleases/monetary{date}a.htm
+      minutes: https://www.federalreserve.gov/monetarypolicy/fomcminutes{date}.htm
+
+clock:
+  # Compare local clock with HTTP Date headers of official responses.
+  max_skew_seconds: 30

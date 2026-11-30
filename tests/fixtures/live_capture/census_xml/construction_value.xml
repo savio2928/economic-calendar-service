@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/construction_value.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Construction Spending</title>
+    <link>https://www.census.gov/construction/c30/c30index.html</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Mon, 02 Nov 2026 10:00:00 -0500</pubDate>
+    <lastBuildDate>Mon, 02 Nov 2026 09:01:09 -0500</lastBuildDate>
+    <item>
+      <title>Construction Spending</title>
+      <link>https://www.census.gov/construction/c30/c30index.html</link>
+      <description><![CDATA[Total construction spending for September 2026 ($2,186.1 billion) was 1.9 percent (+/- 0.7 percent) below the revised August 2026 ($2,227.4 billion) estimate.<p><br>September 2026: -1.9 % Change<br>August 2026 (r): 2.0* % Change<br></p>]]></description>
+      <guid isPermaLink="false">construction_value</guid>
+      <pubDate>Mon, 02 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

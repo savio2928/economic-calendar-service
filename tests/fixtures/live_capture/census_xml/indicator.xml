@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/indicator.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room</title>
+    <link>https://www.census.gov/economic-indicators/</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Sun, 29 Nov 2026 16:00:01 -0500</pubDate>
+    <lastBuildDate>Sun, 29 Nov 2026 16:00:01 -0500</lastBuildDate>
+    <item>
+      <title>Advance Retail Inventories</title>
+      <link>https://www.census.gov/econ/indicators/index.html</link>
+      <description><![CDATA[October 2026 end-of-month inventories were $893.2 billion, up 0.8 percent (+/-0.2 percent) from last month.<p><br>October 2026: +0.8 % Change in Inventories<br>September 2026 (r): +0.7 % Change in Inventories<br></p>]]></description>
+      <guid isPermaLink="false">adv_mrts</guid>
+      <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Advance U.S. International Trade in Goods</title>
+      <link>https://www.census.gov/econ/indicators/index.html</link>
+      <description><![CDATA[The advance international trade deficit in goods increased to $149.5 billion in October from $135.1 billion in September as imports increased more than exports.<p><br>October 2026: 10.7° % Change<br>September 2026: 2.2° % Change<br></p>]]></description>
+      <guid isPermaLink="false">adv_intl_trade</guid>
+      <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Advance Wholesale Inventories</title>
+      <link>https://www.census.gov/econ/indicators/index.html</link>
+      <description><![CDATA[October end-of-month inventories were $1,023.4 billion, up 0.9 percent (+/- 0.4 percent) from last month.<p><br>October 2026: +0.9 % Change in Inventories<br>September 2026 (r): +0.8 % Change in Inventories<br></p>]]></description>
+      <guid isPermaLink="false">adv_mwts</guid>
+      <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>New Home Sales</title>
+      <link>https://www.census.gov/construction/nrs/</link>
+      <description><![CDATA[Sales of new single-family houses in October 2026 were at a seasonally adjusted annual rate of 701,000.  This is 14.2 percent (+/- 22.6%)* above the revised September 2026 estimate of 614,000.<p><br>October 2026: +14.2* % Change<br>September 2026 (r): -9.7* % Change<br></p>]]></description>
+      <guid isPermaLink="false">home_sales</guid>
+      <pubDate>Wed, 25 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Advance Monthly Manufacturers' Shipments, Inventories, and Orders</title>
+      <link>https://www.census.gov/manufacturing/m3/</link>
+      <description><![CDATA[New orders for manufactured durable goods in October, up seven of the last eight months, increased $0.8 billion or 0.2 percent to $346.7 billion.<p><br>October 2026: +0.2° % Change<br>September 2026 (r): +2.0° % Change<br></p>]]></description>
+      <guid isPermaLink="false">durable_goods</guid>
+      <pubDate>Wed, 25 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Quarterly Services Survey</title>
+      <link>https://www.census.gov/services/index.html</link>
+      <description><![CDATA[Advance U.S. selected services total revenue for the third quarter of 2026, adjusted for seasonal variation but not for price changes, was $6,531.3 billion, an increase of 1.0 percent (+/- 0.4 percent) from the second quarter of 2026 and up 6.5 percent (+/- 0.6 percent) from the third quarter of 2025.<p><br>3rd Qtr 2026: +1.0 % Change<br>2nd Qtr 2026 (r): +3.0 % Change<br></p>]]></description>
+      <guid isPermaLink="false">esbr075</guid>
+      <pubDate>Thu, 19 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>New Residential Construction</title>
+      <link>https://www.census.gov/construction/nrc/index.html</link>
+      <description><![CDATA[Privately-owned housing starts in October 2026 were at a seasonally adjusted annual rate of 1,309,000.  This is 9.9 percent (+/- 16.8%)* above the revised September 2026 estimate of 1,191,000.<p><br>October 2026: +9.9* % Change<br>September 2026 (r): -7.0* % Change<br></p>]]></description>
+      <guid isPermaLink="false">housing_starts</guid>
+      <pubDate>Wed, 18 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Manufacturing and Trade Inventories and Sales</title>
+      <link>https://www.census.gov/mtis/index.html</link>
+      <description><![CDATA[U.S. total business end-of-month inventories for September 2026 were $2,873.4 billion, up 0.5 percent (+/- 0.1 percent) from last month. U.S. total business sales were $2,162.5 billion, up 1.8 percent (+/- 0.2 percent) from last month.<p><br>September 2026: +0.5 % Change in Inventories<br>August 2026 (r): +0.4 % Change in Inventories<br></p>]]></description>
+      <guid isPermaLink="false">business_sales</guid>
+      <pubDate>Tue, 17 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Advance Monthly Sales for Retail and Food Services</title>
+      <link>https://www.census.gov/retail/index.html</link>
+      <description><![CDATA[U.S. retail and food services sales for October 2026 were $748.2 billion, up 0.2 percent (+/-0.4 percent)* from the previous month.<p><br>October 2026: +0.2* % Change<br>September 2026 (r): +0.8 % Change<br></p>]]></description>
+      <guid isPermaLink="false">retail_sales</guid>
+      <pubDate>Tue, 17 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Business Formation Statistics</title>
+      <link>https://www.census.gov/econ/bfs/</link>
+      <description><![CDATA[Total U.S. Business Applications were 501,609 in October 2026, down 6.0% from September 2026.<p><br>October 2026: -6.0° % Change<br>September 2026 (r): +0.6° % Change<br></p>]]></description>
+      <guid isPermaLink="false">bfs</guid>
+      <pubDate>Thu, 12 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Monthly Wholesale Trade: Sales and Inventories</title>
+      <link>https://www.census.gov/wholesale/index.html</link>
+      <description><![CDATA[September 2026 sales of merchant wholesalers were $840.1 billion, up 2.8 percent (+/- 0.4 percent) from last month. End-of-month inventories were $1,013.1 billion, up 0.7 percent (+/- 0.2 percent) from last month.<p><br>September 2026: +0.7 % Change in Inventories<br>August 2026 (r): +0.6 % Change in Inventories<br></p>]]></description>
+      <guid isPermaLink="false">wholesale</guid>
+      <pubDate>Mon, 09 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>U.S. International Trade in Goods and Services</title>
+      <link>https://www.census.gov/foreign-trade/index.html</link>
+      <description><![CDATA[The nation's international trade deficit in goods and services decreased to $105.0 billion in September from $105.7 billion in August (revised), as exports increased more than imports.<p><br>September 2026: -0.7° % Change<br>August 2026 (r): 13.9° % Change<br></p>]]></description>
+      <guid isPermaLink="false">intl_trade</guid>
+      <pubDate>Wed, 04 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Manufacturers' Shipments, Inventories, and Orders</title>
+      <link>https://www.census.gov/manufacturing/m3/</link>
+      <description><![CDATA[New orders for manufactured goods in September, up three consecutive months, increased $12.2 billion or 1.8 percent to $677.2 billion.<p><br>September 2026: +1.8° % Change<br>August 2026 (r): +0.3° % Change<br></p>]]></description>
+      <guid isPermaLink="false">mfg_orders</guid>
+      <pubDate>Tue, 03 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Construction Spending</title>
+      <link>https://www.census.gov/construction/c30/c30index.html</link>
+      <description><![CDATA[Total construction spending for September 2026 ($2,186.1 billion) was 1.9 percent (+/- 0.7 percent) below the revised August 2026 ($2,227.4 billion) estimate.<p><br>September 2026: -1.9 % Change<br>August 2026 (r): 2.0* % Change<br></p>]]></description>
+      <guid isPermaLink="false">construction_value</guid>
+      <pubDate>Mon, 02 Nov 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Rental Vacancy Rate</title>
+      <link>https://www.census.gov/housing/hvs/</link>
+      <description><![CDATA[The rental vacancy rate of 7.6 percent was higher than the rate in the third quarter 2025. Compared to the third quarter 2025, the rental vacancy rates were higher in the Northeast and West, and they were not statistically different in the Midwest and South.<p><br>3rd Qtr 2026: +0.5 Percentage Points<br>3rd Qtr 2025: +0.2* Percentage Points<br></p>]]></description>
+      <guid isPermaLink="false">rental_vacancy</guid>
+      <pubDate>Wed, 28 Oct 2026 10:00:00 -0400</pubDate>
+    </item>
+    <item>
+      <title>Housing Vacancies and Homeownership</title>
+      <link>https://www.census.gov/housing/hvs/</link>
+      <description><![CDATA[The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.<p><br>3rd Qtr 2026: +0.2* Percentage Points<br>3rd Qtr 2025: -0.3* Percentage Points<br></p>]]></description>
+      <guid isPermaLink="false">homeownership</guid>
+      <pubDate>Wed, 28 Oct 2026 10:00:00 -0400</pubDate>
+    </item>
+    <item>
+      <title>Quarterly Financial Report - Retail</title>
+      <link>https://www.census.gov/econ/qfr/</link>
+      <description><![CDATA[Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $112.3 billion for the second quarter 2026 (the 3 months ending July 31, 2026), up $47.2 (+/- 0.5) billion from first quarter 2026 (the 3 months ending April 30, 2026).<p><br>2nd Qtr 2026: +47.2 Billions of Dollars<br>1st Qtr 2026 (r): +1.7 Billions of Dollars<br></p>]]></description>
+      <guid isPermaLink="false">qfr_retail</guid>
+      <pubDate>Tue, 08 Sep 2026 10:00:00 -0400</pubDate>
+    </item>
+    <item>
+      <title>Quarterly Financial Report</title>
+      <link>https://www.census.gov/econ/qfr/</link>
+      <description><![CDATA[Manufacturing corporations' not seasonally adjusted after-tax profits were $370.1 billion for the second quarter of 2026, up $82.8 (+/- 1.2) billion from first quarter of 2026.<p><br>2nd Qtr 2026: +82.8 Billions of Dollars<br>1st Qtr 2026 (r): +50.6 Billions of Dollars<br></p>]]></description>
+      <guid isPermaLink="false">qfr_trade</guid>
+      <pubDate>Tue, 08 Sep 2026 10:00:00 -0400</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/housing_starts.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: New Residential Construction</title>
+    <link>https://www.census.gov/construction/nrc/index.html</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Wed, 18 Nov 2026 08:30:00 -0500</pubDate>
+    <lastBuildDate>Wed, 18 Nov 2026 07:37:54 -0500</lastBuildDate>
+    <item>
+      <title>New Residential Construction</title>
+      <link>https://www.census.gov/construction/nrc/index.html</link>
+      <description><![CDATA[Privately-owned housing starts in October 2026 were at a seasonally adjusted annual rate of 1,309,000.  This is 9.9 percent (+/- 16.8%)* above the revised September 2026 estimate of 1,191,000.<p><br>October 2026: +9.9* % Change<br>September 2026 (r): -7.0* % Change<br></p>]]></description>
+      <guid isPermaLink="false">housing_starts</guid>
+      <pubDate>Wed, 18 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

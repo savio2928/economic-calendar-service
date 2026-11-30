@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <atom:link href="https://www.census.gov/economic-indicators/retail_sales.xml" rel="self" type="application/rss+xml"/>
+    <title>U.S. Census Bureau Economic Briefing Room: Advance Monthly Sales for Retail and Food Services</title>
+    <link>https://www.census.gov/retail/index.html</link>
+    <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
+    <language>en</language>
+    <pubDate>Tue, 17 Nov 2026 08:30:00 -0500</pubDate>
+    <lastBuildDate>Tue, 17 Nov 2026 07:31:25 -0500</lastBuildDate>
+    <item>
+      <title>Advance Monthly Sales for Retail and Food Services</title>
+      <link>https://www.census.gov/retail/index.html</link>
+      <description><![CDATA[U.S. retail and food services sales for October 2026 were $748.2 billion, up 0.2 percent (+/-0.4 percent)* from the previous month.<p><br>October 2026: +0.2* % Change<br>September 2026 (r): +0.8 % Change<br></p>]]></description>
+      <guid isPermaLink="false">retail_sales</guid>
+      <pubDate>Tue, 17 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>
