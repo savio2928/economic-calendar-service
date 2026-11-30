@@ -29,10 +29,12 @@ def test_bea_schedule_real_fixture(catalog):
 
 
 def test_bea_next_year_schedule(catalog):
-    obs, _, _ = parse_schedule_html(fixture_bytes("bea/schedule_next_year_2027.html"), URL, catalog)
+    obs, unmapped, errors = parse_schedule_html(fixture_bytes("bea/schedule_next_year_2027.html"), URL, catalog)
     ids = {catalog.event_id(o.event_key, o.period, o.release_type) for o in obs}
     assert "BEA:GDP:2026-Q4:ADVANCE" in ids
     assert "BEA:PERSONAL_INCOME_OUTLAYS:2026-12" in ids
+    assert not errors
+    assert any(u.startswith("TBA (no date yet)") for u in unmapped)
 
 
 def test_bea_unexpected_layout(catalog):

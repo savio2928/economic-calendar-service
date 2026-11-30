@@ -80,10 +80,27 @@ class Views:
         self.store = store
         self.defs = catalog_defs or {}
 
+    def _with_prior(self, e: dict[str, Any]) -> dict[str, Any]:
+        """For a not-yet-released event, show the last official value as `previous`
+        (carried from the stored prior release; never estimated)."""
+        if e["actual"] is not None or e["previous"] is not None:
+            return e
+        prior = self.store.previous_period_event(e["event_key"], e["period"]) if e["release_type"] in (
+            None, "ADVANCE") else None
+        if prior is None:
+            return e
+        e = dict(e)
+        e["previous"] = prior["actual"]
+        prior_ms = _measures(prior)
+        if prior_ms:
+            e["measures_json"] = json.dumps([{**m, "actual": None, "previous": m.get("actual"),
+                                              "revised_previous": None} for m in prior_ms])
+        return e
+
     def _rows(self, events: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for e in events:
-            out += compact_rows(e, self.defs)
+            out += compact_rows(self._with_prior(e), self.defs)
         return out
 
     def day(self, now: datetime, offset_days: int = 0) -> list[dict[str, Any]]:
@@ -144,7 +161,7 @@ class Views:
         next_obj = None
         if nxt is not None:
             et = utc_to_et(parse_iso(nxt["release_time_utc"]))
-            head = compact_rows(nxt, self.defs)[0]
+            head = compact_rows(self._with_prior(nxt), self.defs)[0]
             next_obj = {
                 "event": nxt["event_name"], "event_id": nxt["event_id"], "date": et.strftime("%Y-%m-%d"),
                 "time_et": et.strftime("%H:%M"), "time_verified": bool(nxt["time_verified"]),

@@ -72,3 +72,9 @@ def test_no_mutation_endpoints(client):
 
 def test_default_binding_is_localhost(settings):
     assert settings.api_host == "127.0.0.1" and settings.api_port == 8765
+
+
+def test_upcoming_event_shows_last_official_value_as_previous(client):
+    rows = client.get("/calendar/high-impact").json()["events"]
+    rs = [r for r in rows if r["event_id"] == "CENSUS:RETAIL_SALES:2026-11"]
+    assert rs and rs[0]["actual"] is None and rs[0]["previous"] == 0.2 and rs[0]["status"] == "scheduled"

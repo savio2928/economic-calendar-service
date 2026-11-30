@@ -41,6 +41,9 @@ def parse_schedule_html(content: bytes, url: str, catalog: EventCatalog, *, cont
     for tr in rows:
         date_div = tr.select_one(".release-date")
         title_td = tr.select_one("td.release-title")
+        if title_td is not None and date_div is None and "to be announced" in tr.get_text(" ", strip=True).lower():
+            unmapped.append(f"TBA (no date yet): {clean_title(title_td.get_text(' ', strip=True))}")
+            continue
         if date_div is None or title_td is None:
             errors.append("row without release-date/release-title cells")
             continue

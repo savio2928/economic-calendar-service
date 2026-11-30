@@ -280,7 +280,9 @@ class Daemon:
     def tick(self) -> list[Job]:
         now = self.clock()
         horizon = self.store.events_between(now - RELEASE_TIMEOUT, now + timedelta(minutes=61))
-        last = self.store.last_run(success_only=True)
+        # Any finished run counts here: a permanently failing source must not trigger
+        # an hourly full re-sync of every source (daily checks retry it).
+        last = self.store.last_run()
         last_dt = parse_iso(last["finished_at"]) if last else None
         planned = plan_jobs(now, horizon, self.state, self.catalog, last_dt)
         queued = []
