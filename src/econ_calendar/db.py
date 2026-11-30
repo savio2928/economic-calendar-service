@@ -55,6 +55,8 @@ CREATE TABLE events (
     source_event_id TEXT,
     schedule_sources TEXT NOT NULL DEFAULT '[]',
     release_source_url TEXT,
+    release_source_confidence TEXT,
+    release_source_hash TEXT,
     release_snapshot_path TEXT,
     release_captured_at TEXT,
     document_url TEXT,
@@ -627,6 +629,7 @@ class Store:
                 "measures_json": json.dumps(measures_out, sort_keys=True),
                 "surprise_absolute": surprise_abs, "surprise_pct": surprise_pct,
                 "release_source_url": obs.source_url, "release_snapshot_path": obs.snapshot_path,
+                "release_source_confidence": obs.source_confidence.value, "release_source_hash": obs.source_hash,
                 "release_captured_at": ts, "document_url": obs.document_url,
                 "parser_version": obs.parser_version,
             }
