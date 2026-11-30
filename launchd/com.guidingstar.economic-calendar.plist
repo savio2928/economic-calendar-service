@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template. scripts/install_launchd.sh fills __HOME__ / __PYTHON__ with absolute paths. No secrets here. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.guidingstar.economic-calendar</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__PYTHON__</string>
+        <string>-m</string>
+        <string>econ_calendar.cli</string>
+        <string>--home</string>
+        <string>__HOME__</string>
+        <string>daemon</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>__HOME__</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>ECON_CAL_HOME</key>
+        <string>__HOME__</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>StandardOutPath</key>
+    <string>__HOME__/logs/daemon.stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/logs/daemon.stderr.log</string>
+</dict>
+</plist>
