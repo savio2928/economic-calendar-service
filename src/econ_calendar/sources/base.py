@@ -237,6 +237,7 @@ class BaseAdapter:
     source: str = ""
 
     def __init__(self, settings: Settings, store: Store, catalog, client: SourceClient | None = None, **kw: Any):
+        self.now: Callable[[], datetime] = kw.pop("now_fn", now_utc)
         self.settings = settings
         self.store = store
         self.catalog = catalog

@@ -94,6 +94,9 @@ _MONTH_YEAR_RE = re.compile(
 _MONTH_AND_MONTH_YEAR_RE = re.compile(
     r"\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+and\s+"
     r"(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})\b", re.I)
+_MONTH_AND_ANNUAL_RE = re.compile(
+    r"\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+and\s+annual\s+"
+    r"(\d{4})\b", re.I)
 _QUARTER_RE = re.compile(r"\b(1st|2nd|3rd|4th|first|second|third|fourth)\s+quarter(?:\s+(?:and\s+year\s+)?|\s+of\s+)?(\d{4})", re.I)
 _QUARTER_ALT_RE = re.compile(r"\b(\d{4})\s*:?\s*Q([1-4])\b", re.I)
 _YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
@@ -115,6 +118,10 @@ def extract_period(text: str, period_type: str) -> tuple[str | None, dict[str, A
             return quarter_period(int(m.group(1)), int(m.group(2))), notes
         return None, notes
     if period_type == "month":
+        m = _MONTH_AND_ANNUAL_RE.search(text)
+        if m:
+            notes["includes_annual"] = int(m.group(2))
+            return month_period(int(m.group(2)), MONTHS[m.group(1).lower()]), notes
         m = _MONTH_AND_MONTH_YEAR_RE.search(text)
         if m:
             y = int(m.group(3))

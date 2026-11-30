@@ -139,3 +139,8 @@ class ParseFailure(Exception):
 
 class ReleaseNotYetAvailable(Exception):
     """The official source does not (yet) contain the release for the period."""
+
+
+class ReleaseNoLongerAvailable(Exception):
+    """The source has moved on to a later release; this historical release cannot
+    be read from the endpoint we use (backfill unsupported, not a parse error)."""

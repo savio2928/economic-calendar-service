@@ -485,14 +485,19 @@ class Store:
                     n += 1
         return n
 
-    def mark_schedule_stale(self, source: str, reason: str, now: datetime | None = None) -> int:
-        """Schedule parse/fetch failed: keep known events, flag them STALE."""
+    def mark_schedule_stale(self, source: str, reason: str, now: datetime | None = None,
+                            exclude: set[str] | None = None) -> int:
+        """Schedule parse/fetch failed (fully or partly): keep known events, flag the
+        future ones this run could not re-confirm as STALE. Nothing is deleted."""
         ts = iso_utc(now or now_utc())
         n = 0
+        exclude = exclude or set()
         with self.tx() as c:
             rows = c.execute("SELECT event_id, schedule_sources FROM events WHERE release_time_utc >= ?",
                              (ts,)).fetchall()
             for r in rows:
+                if r["event_id"] in exclude:
+                    continue
                 if source in json.loads(r["schedule_sources"]):
                     if self._update_event(c, r["event_id"], {"schedule_verification": "STALE"}, ts):
                         n += 1
@@ -579,9 +584,17 @@ class Store:
                     return {"status": "conflict"}
                 return {"status": "unchanged"}
 
-            prior = c.execute(
-                "SELECT * FROM events WHERE event_key=? AND period < ? AND actual IS NOT NULL "
-                "ORDER BY period DESC, release_time_utc DESC LIMIT 1", (ev["event_key"], ev["period"])).fetchone()
+            if ev["release_type"] in ("SECOND", "THIRD", "UPDATED"):
+                # Later estimates: "previous" is the earlier estimate of the same period.
+                prior = c.execute(
+                    "SELECT * FROM events WHERE event_key=? AND period=? AND release_time_utc < ? "
+                    "AND actual IS NOT NULL ORDER BY release_time_utc DESC LIMIT 1",
+                    (ev["event_key"], ev["period"], ev["release_time_utc"])).fetchone()
+            else:
+                prior = c.execute(
+                    "SELECT * FROM events WHERE event_key=? AND period < ? AND actual IS NOT NULL "
+                    "ORDER BY period DESC, release_time_utc DESC LIMIT 1",
+                    (ev["event_key"], ev["period"])).fetchone()
             prior_measures = {m["key"]: m for m in json.loads(prior["measures_json"] or "[]")} if prior else {}
             measures_out = []
             for m in obs.measures:
