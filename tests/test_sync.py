@@ -83,3 +83,22 @@ def test_past_unsupported_events_marked(settings, store):
     assert e["status"] == "RELEASED_NO_PARSER"
     f = store.get_event("FED:FOMC_DECISION:2026-12-09")
     assert f["status"] == "SCHEDULED"
+
+
+def test_bls_real_feed_sync(settings, store):
+    out = make(settings, store, full_fixture_transport()).sync(now=NOW, sources=["bls"])
+    assert out["sources"]["bls"]["complete"]
+    cpi = store.get_event("BLS:CPI:2026-11")
+    assert cpi["release_time_utc"] == "2026-12-10T13:30:00Z" and cpi["importance"] == 5
+    assert store.get_event("BLS:EMPLOYMENT_SITUATION:2026-11")["release_time_utc"] == "2026-12-04T13:30:00Z"
+    assert store.get_event("BLS:CPI:2026-12")["release_time_utc"] == "2027-01-13T13:30:00Z"
+
+
+def test_bls_schedule_page_outage_marks_incomplete(settings, store):
+    t = full_fixture_transport()
+    t.add("https://www.bls.gov/schedule/news_release/cpi.htm", "bls/bls_ics_403_access_denied.html", status=403)
+    out = make(settings, store, t).sync(now=NOW, sources=["bls"])
+    assert not out["sources"]["bls"]["complete"]
+    assert store.get_event("BLS:CPI:2026-11") is None  # period unknown -> not invented
+    assert store.get_event("BLS:PPI:2026-11") is not None  # other releases unaffected
+    assert any("cpi schedule page" in e for e in out["errors"])

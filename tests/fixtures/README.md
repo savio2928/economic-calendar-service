@@ -24,7 +24,12 @@ Tests never touch the live web. `synthetic/` holds hand-written files that are N
 | bls/bls_api_cpi_CUSR0000SA0_2026-11-30.json | https://api.bls.gov/publicAPI/v2/timeseries/data/CUSR0000SA0 |
 | bls/bls_api_threshold_reached.json | api.bls.gov POST response once the shared IP's daily limit was hit |
 | bls/bls_ics_403_access_denied.html | https://www.bls.gov/schedule/news_release/bls.ics (403 bot block) |
+| bls_real/bls.ics | https://www.bls.gov/schedule/news_release/bls.ics (captured 2026-12-06 with a contact User-Agent) |
+| bls_real/schedule_{cpi,empsit,ppi,jolts,eci,prod2,ximpim}.htm | https://www.bls.gov/schedule/news_release/<slug>.htm (2026-12-06) |
 
-Still needed from the Mac (BLS blocks this build environment): a real `bls.ics`, and BLS API responses
-for Employment Situation, PPI and JOLTS series, before those parsers can be armed. Also a GDP advance
+The real ICS feed has bare titles ("Consumer Price Index") with no reference period, which is why
+periods come from the per-release schedule pages.
+
+Still needed: real BLS API responses for Employment Situation, PPI and JOLTS series before those
+parsers can be armed. Also a GDP advance
 estimate release page before the advance parser is trusted.

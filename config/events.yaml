@@ -30,7 +30,8 @@ events:
     period_type: month
     unit: "%"
     match:
-      - {source: bls, pattern: '^consumer price index(?! .*(average price|research))'}
+      - {source: bls, pattern: '^consumer price index( for .+)?$'}
+    bls_schedule: cpi   # https://www.bls.gov/schedule/news_release/cpi.htm
     actual: {parser: bls_cpi, validated: real_fixture}
 
   employment_situation:
@@ -42,7 +43,8 @@ events:
     period_type: month
     unit: "K"
     match:
-      - {source: bls, pattern: '^(the )?employment situation'}
+      - {source: bls, pattern: '^(the )?employment situation( for .+)?$'}
+    bls_schedule: empsit   # https://www.bls.gov/schedule/news_release/empsit.htm
     actual: {parser: bls_employment_situation, validated: synthetic_fixture}
 
   ppi:
@@ -54,7 +56,8 @@ events:
     period_type: month
     unit: "%"
     match:
-      - {source: bls, pattern: '^producer price index'}
+      - {source: bls, pattern: '^producer price index( for .+)?$'}
+    bls_schedule: ppi   # https://www.bls.gov/schedule/news_release/ppi.htm
     actual: {parser: bls_ppi, validated: synthetic_fixture}
 
   jolts:
@@ -66,7 +69,8 @@ events:
     period_type: month
     unit: "K"
     match:
-      - {source: bls, pattern: '^job openings and labor turnover'}
+      - {source: bls, pattern: '^job openings and labor turnover survey( for .+)?$'}
+    bls_schedule: jolts   # https://www.bls.gov/schedule/news_release/jolts.htm
     actual: {parser: bls_jolts, validated: synthetic_fixture}
 
   employment_cost_index:
@@ -78,7 +82,8 @@ events:
     period_type: quarter
     unit: "%"
     match:
-      - {source: bls, pattern: '^employment cost index'}
+      - {source: bls, pattern: '^employment cost index( for .+)?$'}
+    bls_schedule: eci   # https://www.bls.gov/schedule/news_release/eci.htm
     actual: {parser: none, validated: none}
 
   productivity_costs:
@@ -90,7 +95,8 @@ events:
     period_type: quarter
     unit: "%"
     match:
-      - {source: bls, pattern: '^productivity and costs'}
+      - {source: bls, pattern: '^productivity and costs( for .+)?$'}
+    bls_schedule: prod2   # https://www.bls.gov/schedule/news_release/prod2.htm
     actual: {parser: none, validated: none}
 
   import_export_prices:
@@ -102,7 +108,8 @@ events:
     period_type: month
     unit: "%"
     match:
-      - {source: bls, pattern: 'import and export price indexes'}
+      - {source: bls, pattern: '^(u\.s\. )?import and export price indexes( for .+)?$'}
+    bls_schedule: ximpim   # https://www.bls.gov/schedule/news_release/ximpim.htm
     actual: {parser: none, validated: none}
 
   # ------------------------------------------------------------------ BEA

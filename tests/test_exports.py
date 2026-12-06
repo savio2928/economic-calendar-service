@@ -56,5 +56,6 @@ def test_tampering_detected(settings, store, tmp_path):
 def test_parser_errors_visible_in_review(settings, store):
     out = build(settings, store)
     failures = (out["dir"] / "parser_failures.jsonl").read_text()
-    # the synthetic BLS ICS contains an entry without a reference period
-    assert "Productivity and Costs" in failures
+    # real BLS ICS: JOLTS on 2026-11-03 predates the schedule page's first row,
+    # so its reference period is unknown and it is reported, not stored
+    assert "no reference period stated for 'Job Openings and Labor Turnover Survey' on 2026-11-03" in failures

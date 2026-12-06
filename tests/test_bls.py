@@ -110,3 +110,99 @@ def test_missing_headline_series_fails_closed():
     p = _synthetic_payload({"CUSR0000SA0L1E": {"2026-09": "1", "2026-10": "1"}})
     with pytest.raises(ParseFailure):
         parse_api_release(p, "bls_cpi", event_id="e", period="2026-10", source_url="u")
+
+
+# ------------------------------------------------------------ real BLS feed
+# tests/fixtures/bls_real/: bls.ics and per-release schedule pages fetched 2026-12-06.
+
+from datetime import date, datetime, time  # noqa: E402
+
+from econ_calendar.normalize import UTC  # noqa: E402
+from econ_calendar.sources.bls import parse_release_schedule  # noqa: E402
+
+SLUGS = {"cpi": "cpi", "employment_situation": "empsit", "ppi": "ppi", "jolts": "jolts",
+         "employment_cost_index": "eci", "productivity_costs": "prod2", "import_export_prices": "ximpim"}
+WINDOW = (datetime(2026, 11, 6, tzinfo=UTC), datetime(2027, 3, 6, tzinfo=UTC))
+
+
+def _real_schedules(catalog):
+    return {k: parse_release_schedule(fixture_bytes(f"bls_real/schedule_{s}.htm"), f"https://x/{s}.htm",
+                                      catalog.get(k)["period_type"])[0] for k, s in SLUGS.items()}
+
+
+def _real_obs(catalog, schedules=None, window=WINDOW):
+    obs, unmapped, errors = parse_ics(fixture_bytes("bls_real/bls.ics"), URL, catalog,
+                                      schedules=_real_schedules(catalog) if schedules is None else schedules,
+                                      window=window)
+    return {catalog.event_id(o.event_key, o.period, o.release_type): o for o in obs}, unmapped, errors
+
+
+def test_schedule_page_rows(catalog):
+    rows, errors = parse_release_schedule(fixture_bytes("bls_real/schedule_cpi.htm"), "u", "month")
+    assert not errors and len(rows) == 14
+    assert (rows[1].period, rows[1].release_date, rows[1].release_time) == ("2026-11", date(2026, 12, 10), time(8, 30))
+    prod, _ = parse_release_schedule(fixture_bytes("bls_real/schedule_prod2.htm"), "u", "quarter")
+    assert [(r.period, r.release_type) for r in prod[:2]] == [("2026-Q3", "PRELIMINARY"), ("2026-Q3", "REVISED")]
+    eci, _ = parse_release_schedule(fixture_bytes("bls_real/schedule_eci.htm"), "u", "quarter")
+    assert eci[1].period == "2026-Q4" and eci[1].release_date == date(2027, 1, 29)
+    jolts, _ = parse_release_schedule(fixture_bytes("bls_real/schedule_jolts.htm"), "u", "month")
+    assert jolts[0].release_time == time(10, 0)
+
+
+def test_schedule_page_layout_change_fails_closed():
+    with pytest.raises(ParseFailure):
+        parse_release_schedule(b"<html><table class='release-list'><thead><tr><th>Date</th></tr></thead>"
+                               b"</table></html>", "u", "month")
+    with pytest.raises(ParseFailure):
+        parse_release_schedule(fixture_bytes("bls/bls_ics_403_access_denied.html"), "u", "month")
+
+
+def test_real_ics_periods_from_schedule_pages(catalog):
+    by, _, errors = _real_obs(catalog)
+    assert errors == []
+    cpi = by["BLS:CPI:2026-11"]
+    assert iso_et(cpi.release_time_utc) == "2026-12-10T08:30:00-05:00"
+    assert cpi.source_confidence == "PRIMARY_STRUCTURED"  # date/time from the ICS
+    assert cpi.extra["schedule_page_label"] == "November 2026"
+    assert iso_et(by["BLS:EMPLOYMENT_SITUATION:2026-11"].release_time_utc) == "2026-12-04T08:30:00-05:00"
+    assert iso_et(by["BLS:JOLTS:2026-10"].release_time_utc) == "2026-12-01T10:00:00-05:00"
+    assert "BLS:PRODUCTIVITY_COSTS:2026-Q3:REVISED" in by
+    # ICS ends 2026-12-30; 2027 dates come from the schedule pages
+    jan = by["BLS:CPI:2026-12"]
+    assert iso_et(jan.release_time_utc) == "2027-01-13T08:30:00-05:00"
+    assert jan.source_confidence == "PRIMARY_OFFICIAL_PAGE" and jan.time_verified
+
+
+def test_real_ics_title_matching_is_exact(catalog):
+    _, unmapped, _ = _real_obs(catalog)
+    for t in ("Employment Situation of Veterans", "State Job Openings and Labor Turnover",
+              "Productivity and Costs by Industry: Manufacturing and Mining Industries", "Real Earnings"):
+        assert t in unmapped
+    assert "Consumer Price Index" not in unmapped
+
+
+def test_real_ics_without_schedule_pages_stores_nothing(catalog):
+    by, _, errors = _real_obs(catalog, schedules={})
+    assert by == {}
+    assert any("no reference period stated for 'Consumer Price Index' on 2026-12-10" in e for e in errors)
+    # entries outside the window are not reported every run
+    assert not any("2025-" in e for e in errors)
+
+
+def test_schedule_page_date_missing_from_ics_is_reported(catalog):
+    schedules = _real_schedules(catalog)
+    r = schedules["cpi"][1]  # November 2026 -> Dec. 10
+    schedules["cpi"][1] = type(r)(**{**r.__dict__, "release_date": date(2026, 12, 11)})
+    by, _, errors = _real_obs(catalog, schedules)
+    assert "BLS:CPI:2026-11" not in by
+    assert any("2026-12-11 is not in the ICS feed" in e for e in errors)
+    assert any("no reference period stated for 'Consumer Price Index' on 2026-12-10" in e for e in errors)
+
+
+def test_schedule_page_time_disagreement_not_stored(catalog):
+    schedules = _real_schedules(catalog)
+    r = schedules["cpi"][1]
+    schedules["cpi"][1] = type(r)(**{**r.__dict__, "release_time": time(10, 0)})
+    by, _, errors = _real_obs(catalog, schedules)
+    assert "BLS:CPI:2026-11" not in by
+    assert any("differs from schedule page 10:00" in e for e in errors)

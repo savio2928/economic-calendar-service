@@ -15,7 +15,7 @@ config/events.yaml     event catalogue: names, importance, title matching, parse
 config/sources.yaml    official URLs, throttling, retry policy, BLS API budget
 config/watchdog.yaml   watchdog thresholds
 src/econ_calendar/     code (sources/ = schedule adapters, parsers/ = release parsers)
-tests/fixtures/        real official pages captured 2026-11-30 (+ clearly labelled synthetic/ files)
+tests/fixtures/        real official pages captured 2026-11-30 / 2026-12-06 (+ clearly labelled synthetic/ files)
 launchd/               LaunchAgent templates (paths filled in by scripts/install_launchd.sh)
 data/                  SQLite DB, raw snapshots, health files, exports (git-ignored)
 logs/                  app.log, events.jsonl, watchdog.jsonl, launchd stdout/stderr (git-ignored)
@@ -91,9 +91,9 @@ Census; if they disagree it becomes `SOURCE_CONFLICT` and the time is not change
 
 | family | schedule source | actual source | status |
 |---|---|---|---|
-| CPI | BLS ICS | BLS API v2 (index levels; BLS % changes when keyed) | armed (real API fixture, headline series) |
-| Employment Situation, PPI, JOLTS | BLS ICS | BLS API v2 | implemented, **not armed** (synthetic fixtures only) |
-| ECI, Productivity, Import/Export prices | BLS ICS | — | schedule only |
+| CPI | BLS ICS + per-release schedule page | BLS API v2 (index levels; BLS % changes when keyed) | armed (real API fixture, headline series) |
+| Employment Situation, PPI, JOLTS | BLS ICS + schedule page | BLS API v2 | implemented, **not armed** (synthetic fixtures only) |
+| ECI, Productivity (P/R), Import/Export prices | BLS ICS + schedule page | — | schedule only |
 | PCE (Personal Income and Outlays) | BEA schedule page | BEA release page highlight table | armed (real fixture) |
 | GDP second / third estimate | BEA schedule page | BEA release page table | armed (real fixture of second estimate) |
 | GDP advance | BEA schedule page | BEA release page table | fails closed until an advance-release fixture exists |
@@ -102,6 +102,10 @@ Census; if they disagree it becomes `SOURCE_CONFLICT` and the time is not change
 | FOMC decision | FOMC calendar + Board monthly calendar | statement press release | armed (real fixtures, hold and hike) |
 | FOMC minutes | same | minutes page exists for the meeting | armed (no numeric actual) |
 | SEP, press conference, Beige Book, G.17 | same | — | schedule only |
+
+BLS's ICS feed gives date and time but no reference period, so the period comes from the matching
+row (same release date) of BLS's per-release schedule page; those pages also supply next year's dates
+before the ICS has them. A date or time the two disagree on is reported and not stored.
 
 Parser trust is set per event in `config/events.yaml` (`validated: real_fixture | synthetic_fixture |
 none`). Only `real_fixture` parsers are polled. Backfill of older Census releases is not possible from

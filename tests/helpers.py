@@ -40,14 +40,19 @@ class FixtureTransport(httpx.BaseTransport):
         return httpx.Response(status, content=body, headers=headers, request=request)
 
 
+BLS_SCHEDULE_SLUGS = ("cpi", "empsit", "ppi", "jolts", "eci", "prod2", "ximpim")
+
+
 def no_sleep(_s: float) -> None:
     return None
 
 
 def full_fixture_transport() -> FixtureTransport:
     t = FixtureTransport()
-    t.add("https://www.bls.gov/schedule/news_release/bls.ics", "synthetic/bls_schedule_SYNTHETIC.ics",
+    t.add("https://www.bls.gov/schedule/news_release/bls.ics", "bls_real/bls.ics",
           headers={"content-type": "text/calendar"})
+    for slug in BLS_SCHEDULE_SLUGS:
+        t.add(f"https://www.bls.gov/schedule/news_release/{slug}.htm", f"bls_real/schedule_{slug}.htm")
     t.add("https://www.bea.gov/news/schedule/full", "bea/schedule_full_2026.html")
     t.add("https://www.bea.gov/news/schedule/next-year", "bea/schedule_next_year_2027.html")
     t.add("https://www.census.gov/economic-indicators/calendar-listview-2026.html", "census/calendar_listview_2026.html")

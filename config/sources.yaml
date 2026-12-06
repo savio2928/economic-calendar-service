@@ -20,6 +20,11 @@ sources:
     schedule:
       ics: https://www.bls.gov/schedule/news_release/bls.ics
       fallback_html: https://www.bls.gov/schedule/
+      # Per-release schedule pages ("Reference Month | Release Date | Release Time").
+      # The ICS feed has bare titles with no reference period, so the period
+      # (and Productivity's P/R estimate) comes from these official pages.
+      # {slug} is `bls_schedule` in events.yaml.
+      release_page: https://www.bls.gov/schedule/news_release/{slug}.htm
     api:
       url: https://api.bls.gov/publicAPI/v2/timeseries/data/
       min_interval_seconds: 2.0
