@@ -143,6 +143,10 @@ def _state_default() -> dict[str, Any]:
     return {"weekly": None, "daily": {}, "export": None, "checks": {}, "polls": {}, "startup_sync": None}
 
 
+# Never verified or polled: replaced by another identity, or cancelled.
+INACTIVE = {EventStatus.SUPERSEDED, EventStatus.CANCELLED}
+
+
 def plan_jobs(now: datetime, events: list[dict[str, Any]], state: dict[str, Any], catalog: EventCatalog,
               last_successful_sync: datetime | None) -> list[Job]:
     """Pure: which jobs are due at `now` given persisted scheduler state."""
@@ -177,6 +181,8 @@ def plan_jobs(now: datetime, events: list[dict[str, Any]], state: dict[str, Any]
         imp = int(ev["importance"])
         eid = ev["event_id"]
         status = EventStatus(ev["status"])
+        if status in INACTIVE:
+            continue
         # pre-release verification: only the latest due checkpoint
         if now < rt:
             done = state.get("checks", {}).get(eid, [])
@@ -451,7 +457,7 @@ def next_watchers(store: Store, catalog: EventCatalog, now: datetime, limit: int
     out = []
     for ev in store.events_between(now, now + timedelta(days=21)):
         imp = int(ev["importance"])
-        if imp < 3:
+        if imp < 3 or ev["status"] in INACTIVE:
             continue
         rt = parse_iso(ev["release_time_utc"])
         parser = catalog.parser_for(ev["event_key"])

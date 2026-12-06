@@ -159,3 +159,10 @@ def test_heartbeat_file(settings, store):
     hb = json.loads((settings.health_dir / "daemon_heartbeat.json").read_text())
     assert hb["timestamp_utc"] == iso_utc(RT) and hb["scheduler_ok"] and hb["db_ok"] and "pid" in hb
     assert d.store.get_heartbeat("daemon") and d.store.get_heartbeat("scheduler")
+
+
+def test_superseded_and_cancelled_events_never_planned(catalog):
+    for st in ("SUPERSEDED", "CANCELLED"):
+        e = {**ev("cpi", 5), "status": st}
+        assert ev_jobs(RT - timedelta(minutes=14), [e], state(), catalog, RECENT) == []
+        assert ev_jobs(RT + timedelta(seconds=5), [e], state(), catalog, RECENT) == []
