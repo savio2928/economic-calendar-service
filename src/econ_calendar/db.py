@@ -386,6 +386,9 @@ class Store:
                     if ob.release_type:
                         self._supersede_untyped(c, ob, eid, ts)
                     continue
+                if ob.release_type:
+                    # also for typed events that already exist (DBs written by an older build)
+                    self._supersede_untyped(c, ob, eid, ts)
 
                 sources = json.loads(row["schedule_sources"])
                 changes: dict[str, Any] = {"last_checked_at": ts, "schedule_verification": "OK"}

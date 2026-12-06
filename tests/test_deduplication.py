@@ -120,3 +120,13 @@ def test_untyped_event_from_other_source_not_superseded(store):
                            ob("gdp", "2026-Q3", source="census", agency="BEA")], NOW)
     store.upsert_schedule([ob("gdp", "2026-Q3", source="bea", agency="BEA", rtype="SECOND")], NOW)
     assert store.get_event("BEA:GDP:2026-Q3")["status"] != EventStatus.SUPERSEDED
+
+
+def test_existing_typed_event_still_supersedes_untyped(store):
+    when = datetime(2026, 12, 8, 13, 30, tzinfo=timezone.utc)
+    typed = ob("productivity_costs", "2026-Q3", when=when, rtype="REVISED")
+    store.upsert_schedule([typed], NOW)
+    store.upsert_schedule([ob("productivity_costs", "2026-Q3", when=when)], NOW)  # older build's row
+    assert store.get_event("BLS:PRODUCTIVITY_COSTS:2026-Q3")["status"] == EventStatus.SCHEDULED
+    store.upsert_schedule([typed], NOW)  # next sync
+    assert store.get_event("BLS:PRODUCTIVITY_COSTS:2026-Q3")["status"] == EventStatus.SUPERSEDED
