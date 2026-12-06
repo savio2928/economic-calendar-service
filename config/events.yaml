@@ -45,7 +45,7 @@ events:
     match:
       - {source: bls, pattern: '^(the )?employment situation( for .+)?$'}
     bls_schedule: empsit   # https://www.bls.gov/schedule/news_release/empsit.htm
-    actual: {parser: bls_employment_situation, validated: synthetic_fixture}
+    actual: {parser: bls_employment_situation, validated: real_fixture}
 
   ppi:
     id_key: PPI
@@ -58,7 +58,7 @@ events:
     match:
       - {source: bls, pattern: '^producer price index( for .+)?$'}
     bls_schedule: ppi   # https://www.bls.gov/schedule/news_release/ppi.htm
-    actual: {parser: bls_ppi, validated: synthetic_fixture}
+    actual: {parser: bls_ppi, validated: real_fixture}
 
   jolts:
     id_key: JOLTS
@@ -71,7 +71,7 @@ events:
     match:
       - {source: bls, pattern: '^job openings and labor turnover survey( for .+)?$'}
     bls_schedule: jolts   # https://www.bls.gov/schedule/news_release/jolts.htm
-    actual: {parser: bls_jolts, validated: synthetic_fixture}
+    actual: {parser: bls_jolts, validated: real_fixture}
 
   employment_cost_index:
     id_key: ECI

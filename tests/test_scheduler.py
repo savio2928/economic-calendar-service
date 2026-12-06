@@ -61,7 +61,7 @@ def test_no_release_poll_before_t0(catalog):
     assert [j.kind for j in jobs] == ["poll"]
 
 
-def test_unvalidated_parser_never_polled(catalog):
+def test_unvalidated_parser_never_polled(ppi_unvalidated, catalog):
     assert ev_jobs(RT + timedelta(seconds=5), [ev("ppi", 4)], state(), catalog, RECENT) == []
 
 

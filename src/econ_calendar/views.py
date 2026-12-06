@@ -21,7 +21,9 @@ STATUS_PUBLIC = {
     "RELEASE_DELAYED_OR_UNAVAILABLE": "delayed_or_unavailable",
     "RELEASE_PUBLISHED_PARSE_FAILED": "released_parse_failed", "SOURCE_CONFLICT": "source_conflict",
     "RELEASED_NO_PARSER": "released_value_not_captured", "CANCELLED": "cancelled",
+    "SUPERSEDED": "superseded",
 }
+HIDDEN = {"SUPERSEDED"}  # kept in the DB and /calendar/events/{id}, never listed
 
 
 def day_bounds_et(d: datetime) -> tuple[datetime, datetime]:
@@ -100,6 +102,8 @@ class Views:
     def _rows(self, events: list[dict[str, Any]]) -> list[dict[str, Any]]:
         out: list[dict[str, Any]] = []
         for e in events:
+            if e["status"] in HIDDEN:
+                continue
             out += compact_rows(self._with_prior(e), self.defs)
         return out
 
@@ -117,7 +121,7 @@ class Views:
 
     def next_event(self, now: datetime, min_importance: int = 1) -> dict[str, Any] | None:
         for e in self.store.events_between(now, now + timedelta(days=120)):
-            if e["importance"] >= min_importance and e["status"] != "CANCELLED":
+            if e["importance"] >= min_importance and e["status"] not in ("CANCELLED", *HIDDEN):
                 return e
         return None
 

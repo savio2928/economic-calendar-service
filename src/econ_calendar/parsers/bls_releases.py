@@ -49,7 +49,7 @@ SPECS: dict[str, ReleaseSpec] = {
     )),
     "bls_ppi": ReleaseSpec(headline="ppi_mom", series=(
         SeriesSpec("WPSFD4", "ppi_mom", "PPI Final Demand MoM", "pct_change_1", "%"),
-        SeriesSpec("WPSFD49104", "core_ppi_mom", "PPI ex Food, Energy, Trade MoM", "pct_change_1", "%"),
+        SeriesSpec("WPSFD49116", "core_ppi_mom", "PPI ex Food, Energy, Trade MoM", "pct_change_1", "%"),
     )),
     "bls_jolts": ReleaseSpec(headline="job_openings", series=(
         SeriesSpec("JTS000000000000000JOL", "job_openings", "JOLTS Job Openings", "level", "K", 0),
@@ -77,6 +77,17 @@ def _dec(v: Any) -> Decimal:
         raise ParseFailure(f"non-numeric BLS value {v!r}") from e
 
 
+def _published(point: dict[str, Any] | None) -> bool:
+    """BLS marks a value it did not publish (e.g. Oct 2025, lapse in appropriations) as '-'."""
+    if point is None:
+        return False
+    try:
+        Decimal(str(point.get("value")))
+        return True
+    except (InvalidOperation, TypeError):
+        return False
+
+
 def _round(d: Decimal, places: int) -> float:
     q = Decimal(1).scaleb(-places) if places else Decimal(1)
     return float(d.quantize(q, rounding=ROUND_HALF_UP))
@@ -87,6 +98,8 @@ def _value_for(points: dict[str, dict[str, Any]], spec: SeriesSpec, period: str)
     p = points.get(period)
     if p is None:
         return None, "missing"
+    if not _published(p):
+        return None, f"{period} not published by BLS"
     calc = p.get("calculations") or {}
     if spec.kind == "level":
         return _round(_dec(p["value"]), spec.decimals), "official_published"
@@ -98,6 +111,8 @@ def _value_for(points: dict[str, dict[str, Any]], spec: SeriesSpec, period: str)
         base = points.get(_shift(period, int(n)))
         if base is None:
             return None, "missing_base"
+        if not _published(base):
+            return None, f"base period {_shift(period, int(n))} not published by BLS"
         cur, prev = _dec(p["value"]), _dec(base["value"])
         if prev == 0:
             raise ParseFailure(f"{spec.series_id}: zero base index")
@@ -109,6 +124,8 @@ def _value_for(points: dict[str, dict[str, Any]], spec: SeriesSpec, period: str)
         base = points.get(_shift(period, 1))
         if base is None:
             return None, "missing_base"
+        if not _published(base):
+            return None, f"base period {_shift(period, 1)} not published by BLS"
         return _round(_dec(p["value"]) - _dec(base["value"]), spec.decimals), "computed_from_official_level"
     raise ParseFailure(f"unknown series kind {spec.kind}")
 
@@ -151,8 +168,16 @@ def parse_api_release(payload: dict[str, Any], parser_name: str, *, event_id: st
             raise ParseFailure(f"{s.series_id}: period {period} missing although later data exist")
         actual, how = _value_for(points, s, period)
         if actual is None:
-            raise ParseFailure(f"{s.series_id}: cannot derive {s.kind} for {period} ({how})")
-        prev_val, _ = _value_for(points, s, _shift(period, 1))
+            if s.measure_key == spec.headline:
+                raise ParseFailure(f"{s.series_id}: cannot derive {s.kind} for {period} ({how})")
+            # A secondary measure BLS's own data cannot support (e.g. YoY against an
+            # unpublished month) is left out and noted, never estimated.
+            skipped.append(f"{s.series_id}: {how}")
+            continue
+        try:
+            prev_val, _ = _value_for(points, s, _shift(period, 1))
+        except ParseFailure:
+            prev_val = None
         measures.append(Measure(key=s.measure_key, name=s.name, actual=actual, previous=prev_val,
                                 unit=s.unit, derivation=how))
     measures.sort(key=lambda m: m.key != spec.headline)

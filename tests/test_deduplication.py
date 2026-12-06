@@ -97,3 +97,26 @@ def test_missing_from_source_flagged_not_deleted(store):
     assert flagged == ["BLS:CPI:2026-12"]
     assert store.get_event("BLS:CPI:2026-12")["schedule_verification"] == "MISSING_FROM_SOURCE"
     assert len(store.all_events()) == 2
+
+
+def test_untyped_event_superseded_by_typed_identity(store):
+    """An event stored earlier without its estimate suffix (older build) is the same
+    release: it is marked SUPERSEDED, kept for audit, and hidden from listings."""
+    from econ_calendar.views import Views
+
+    when = datetime(2026, 12, 8, 13, 30, tzinfo=timezone.utc)
+    store.upsert_schedule([ob("productivity_costs", "2026-Q3", when=when)], NOW)
+    store.upsert_schedule([ob("productivity_costs", "2026-Q3", when=when, rtype="REVISED")], NOW)
+    old = store.get_event("BLS:PRODUCTIVITY_COSTS:2026-Q3")
+    assert old["status"] == EventStatus.SUPERSEDED
+    assert "BLS:PRODUCTIVITY_COSTS:2026-Q3:REVISED" in old["notes_json"]
+    assert any(h["field_name"] == "status" for h in store.history("BLS:PRODUCTIVITY_COSTS:2026-Q3"))
+    rows = Views(store).week(datetime(2026, 12, 7, tzinfo=timezone.utc))
+    assert [r["event_id"] for r in rows] == ["BLS:PRODUCTIVITY_COSTS:2026-Q3:REVISED"]
+
+
+def test_untyped_event_from_other_source_not_superseded(store):
+    store.upsert_schedule([ob("gdp", "2026-Q3", source="bea", agency="BEA"),
+                           ob("gdp", "2026-Q3", source="census", agency="BEA")], NOW)
+    store.upsert_schedule([ob("gdp", "2026-Q3", source="bea", agency="BEA", rtype="SECOND")], NOW)
+    assert store.get_event("BEA:GDP:2026-Q3")["status"] != EventStatus.SUPERSEDED

@@ -30,6 +30,10 @@ Tests never touch the live web. `synthetic/` holds hand-written files that are N
 The real ICS feed has bare titles ("Consumer Price Index") with no reference period, which is why
 periods come from the per-release schedule pages.
 
-Still needed: real BLS API responses for Employment Situation, PPI and JOLTS series before those
-parsers can be armed. Also a GDP advance
+| bls_real/api_{cpi,empsit,ppi,jolts}_2026-12-06.json | api.bls.gov v2 POST, 2025–2026, no key (2026-12-06) |
+| bls_real/news_release_{empsit,ppi,jolts}.nr0.htm | https://www.bls.gov/news.release/<name>.nr0.htm (2026-12-06) |
+
+The API parser tests assert the numbers BLS printed in those news releases (e.g. payrolls -6,000,
+PPI core 0.5 %), so a parser is armed only when it reproduces the agency's own text. The CPI API
+capture shows October 2025 as "-" (not published). Also a GDP advance
 estimate release page before the advance parser is trusted.

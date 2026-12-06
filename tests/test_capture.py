@@ -119,7 +119,7 @@ def test_unexpected_layout_is_parse_failure(settings, store):
     assert store.get_event("FED:FOMC_DECISION:2026-10-28")["actual"] is None
 
 
-def test_unvalidated_parser_not_used(settings, store):
+def test_unvalidated_parser_not_used(ppi_unvalidated, settings, store):
     seed(store, "ppi", "2026-10", "2026-11-14T13:30:00Z", "bls", "BLS", "PPI")
     t = FixtureTransport()
     assert col(settings, store, t).capture("BLS:PPI:2026-10") == "unsupported"

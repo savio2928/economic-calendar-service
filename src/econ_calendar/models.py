@@ -36,6 +36,9 @@ class EventStatus(StrEnum):
     # Release time has passed and no validated actual parser exists for it.
     RELEASED_NO_PARSER = "RELEASED_NO_PARSER"
     CANCELLED = "CANCELLED"
+    # Replaced by an event with a more specific identity (e.g. a release-type
+    # suffix added later). Kept for audit, hidden from calendar listings.
+    SUPERSEDED = "SUPERSEDED"
 
 
 ALLOWED_TRANSITIONS: dict[EventStatus, set[EventStatus]] = {
@@ -59,11 +62,14 @@ ALLOWED_TRANSITIONS: dict[EventStatus, set[EventStatus]] = {
     EventStatus.RELEASED_NO_PARSER: {EventStatus.RELEASE_CAPTURED, EventStatus.RELEASE_PUBLISHED_PARSE_FAILED},
     EventStatus.SOURCE_CONFLICT: set(EventStatus) - {EventStatus.SOURCE_CONFLICT},
     EventStatus.CANCELLED: {EventStatus.SCHEDULED},
+    EventStatus.SUPERSEDED: set(),
 }
 # A rescheduled event may go back to SCHEDULED from most pre-release states;
 # ANY state may move to SOURCE_CONFLICT.
 for _s in list(ALLOWED_TRANSITIONS):
-    if _s is not EventStatus.SOURCE_CONFLICT:
+    if _s not in (EventStatus.RELEASE_CAPTURED, EventStatus.SUPERSEDED):
+        ALLOWED_TRANSITIONS[_s].add(EventStatus.SUPERSEDED)
+    if _s not in (EventStatus.SOURCE_CONFLICT, EventStatus.SUPERSEDED):
         ALLOWED_TRANSITIONS[_s].add(EventStatus.SOURCE_CONFLICT)
 
 

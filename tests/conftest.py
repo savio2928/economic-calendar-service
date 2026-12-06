@@ -29,6 +29,14 @@ def settings(home: Path, monkeypatch):
 
 
 @pytest.fixture
+def ppi_unvalidated(settings):
+    """Every shipped parser is now validated on real data; tests of the trust gate
+    downgrade PPI to a synthetic-only parser."""
+    settings.event_defs()["ppi"]["actual"]["validated"] = "synthetic_fixture"
+    return settings
+
+
+@pytest.fixture
 def catalog(settings) -> EventCatalog:
     return EventCatalog(settings.event_defs(), settings.events.get("allow_unvalidated_parsers", False))
 

@@ -383,6 +383,8 @@ class Store:
                          ob.snapshot_path, json.dumps(notes, sort_keys=True)))
                     self._history(c, eid, "__created__", None, rt_utc, ts, ob.source_url, ob.source_hash)
                     stats["created"] += 1
+                    if ob.release_type:
+                        self._supersede_untyped(c, ob, eid, ts)
                     continue
 
                 sources = json.loads(row["schedule_sources"])
@@ -429,6 +431,24 @@ class Store:
                 if self._update_event(c, eid, changes, ts, ob.source_url, ob.source_hash):
                     stats["changed"] += 1
         return stats
+
+    def _supersede_untyped(self, c: sqlite3.Connection, ob: ScheduleObservation, new_id: str, ts: str) -> None:
+        """An event for the same release and period stored earlier WITHOUT a release
+        type, by this source only, is the same release under an older identity.
+        Mark it SUPERSEDED (kept for audit) so the calendar does not list it twice."""
+        for r in c.execute(
+                "SELECT event_id, status, schedule_sources, notes_json FROM events WHERE event_key=? AND period=? "
+                "AND release_type IS NULL AND status NOT IN (?, ?)",
+                (ob.event_key, ob.period, EventStatus.SUPERSEDED.value, EventStatus.RELEASE_CAPTURED.value)
+        ).fetchall():
+            if json.loads(r["schedule_sources"]) != [ob.source]:
+                continue
+            notes = json.loads(r["notes_json"] or "{}")
+            notes["superseded_by"] = new_id
+            self._update_event(c, r["event_id"], {"status": EventStatus.SUPERSEDED.value,
+                                                  "notes_json": json.dumps(notes, sort_keys=True)},
+                               ts, ob.source_url, ob.source_hash)
+            self._log_event("event_superseded", r["event_id"], new=new_id, source=ob.source)
 
     def _other_source_times(self, c: sqlite3.Connection, eid: str, source: str) -> dict[str, str]:
         out: dict[str, str] = {}

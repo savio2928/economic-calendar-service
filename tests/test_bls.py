@@ -94,7 +94,7 @@ def test_employment_situation_synthetic_levels():
 
 def test_official_calculations_preferred():
     p = _synthetic_payload({"WPSFD4": {"2026-09": "150.0", "2026-10": "150.9"},
-                            "WPSFD49104": {"2026-09": "140.0", "2026-10": "140.1"}},
+                            "WPSFD49116": {"2026-09": "140.0", "2026-10": "140.1"}},
                            calcs={"WPSFD4": {"2026-10": {"pct_changes": {"1": "0.5"}}}})
     obs = parse_api_release(p, "bls_ppi", event_id="e", period="2026-10", source_url="u")
     assert obs.headline.actual == 0.5 and obs.headline.derivation == "official_published"
@@ -206,3 +206,68 @@ def test_schedule_page_time_disagreement_not_stored(catalog):
     by, _, errors = _real_obs(catalog, schedules)
     assert "BLS:CPI:2026-11" not in by
     assert any("differs from schedule page 10:00" in e for e in errors)
+
+
+# ------------------------------------------------------------ real BLS API responses (2026-12-06)
+# Each expected value is the one printed in BLS's own news release text
+# (tests/fixtures/bls_real/news_release_*.nr0.htm), not a value we computed.
+
+def _api(name):
+    return json.loads(fixture_bytes(f"bls_real/api_{name}_2026-12-06.json"))
+
+
+def _release_text(name):
+    import html
+    import re
+    t = fixture_bytes(f"bls_real/news_release_{name}.nr0.htm").decode("utf-8", "replace")
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))
+
+
+def test_employment_situation_real_matches_release_text():
+    text = _release_text("empsit")
+    assert "essentially unchanged in November (-6,000)" in text and "at 4.0 percent" in text
+    assert "increased by 8 cents, or 0.2 percent, to $38.10" in text
+    assert "from +165,000 to +144,000" in text
+    obs = parse_api_release(_api("empsit"), "bls_employment_situation", event_id="e", period="2026-11",
+                            source_url="u")
+    m = {x.key: x for x in obs.measures}
+    assert obs.headline.key == "nfp" and m["nfp"].actual == -6 and m["nfp"].previous == 144
+    assert m["unemployment_rate"].actual == 4.0 and m["unemployment_rate"].previous == 4.1
+    assert m["ahe_mom"].actual == 0.2
+
+
+def test_ppi_real_matches_release_text():
+    text = _release_text("ppi")
+    assert "final demand rose 0.3 percent in October" in text
+    assert "advanced 1.4 percent in September" in text
+    assert "less foods, energy, and trade services rose 0.5 percent in October" in text
+    obs = parse_api_release(_api("ppi"), "bls_ppi", event_id="e", period="2026-10", source_url="u")
+    m = {x.key: x for x in obs.measures}
+    assert m["ppi_mom"].actual == 0.3 and m["ppi_mom"].previous == 1.4
+    assert m["core_ppi_mom"].actual == 0.5 and m["core_ppi_mom"].previous == 0.5
+
+
+def test_ppi_november_not_yet_released():
+    with pytest.raises(ReleaseNotYetAvailable):
+        parse_api_release(_api("ppi"), "bls_ppi", event_id="e", period="2026-11", source_url="u")
+
+
+def test_jolts_real_matches_release_text():
+    text = _release_text("jolts")
+    assert "little changed at 7.7 million in October" in text and "revised up by 2,000 to 7.5 million" in text
+    obs = parse_api_release(_api("jolts"), "bls_jolts", event_id="e", period="2026-10", source_url="u")
+    assert obs.headline.actual == 7739 and obs.headline.previous == 7525  # thousands -> 7.7M / 7.5M
+
+
+def test_cpi_yoy_against_unpublished_month_is_left_out_not_fatal():
+    """BLS did not publish October 2025 CPI (value '-'). October 2026 MoM is still
+    captured; YoY measures needing Oct 2025 are omitted and noted, never estimated."""
+    obs = parse_api_release(_api("cpi"), "bls_cpi", event_id="e", period="2026-10", source_url="u")
+    keys = [x.key for x in obs.measures]
+    assert keys == ["cpi_mom", "core_cpi_mom"] and obs.headline.actual == 0.4
+    assert any("2025-10 not published" in s for s in obs.extra["missing_series"])
+
+
+def test_unpublished_headline_month_fails_closed():
+    with pytest.raises(ParseFailure):
+        parse_api_release(_api("cpi"), "bls_cpi", event_id="e", period="2025-10", source_url="u")

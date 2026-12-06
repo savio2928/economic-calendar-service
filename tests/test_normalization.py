@@ -51,9 +51,9 @@ def test_title_matching(catalog):
     assert catalog.match("census", "New Residential Construction (Building Permits, Housing Starts, and Housing Completions)") == "housing_starts"
 
 
-def test_parser_trust_gating(catalog):
+def test_parser_trust_gating(ppi_unvalidated, catalog):
     assert catalog.parser_for("cpi") == "bls_cpi"
-    assert catalog.parser_for("ppi") is None              # synthetic fixture only
+    assert catalog.parser_for("ppi") is None              # synthetic fixture only (downgraded here)
     assert catalog.parser_status("ppi") == "implemented_unvalidated"
     assert catalog.parser_for("employment_cost_index") is None
     assert catalog.parser_status("employment_cost_index") == "unsupported"

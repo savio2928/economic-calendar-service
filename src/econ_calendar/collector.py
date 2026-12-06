@@ -153,7 +153,7 @@ class Collector:
         now = now or now_utc()
         out: dict[str, str] = {}
         for ev in self.store.events_between(now - timedelta(days=past_days), now):
-            if ev["actual"] is not None or ev["status"] == EventStatus.RELEASE_CAPTURED:
+            if ev["actual"] is not None or ev["status"] in (EventStatus.RELEASE_CAPTURED, EventStatus.SUPERSEDED):
                 continue
             if self.catalog.parser_for(ev["event_key"]) is None:
                 continue

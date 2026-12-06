@@ -91,8 +91,8 @@ Census; if they disagree it becomes `SOURCE_CONFLICT` and the time is not change
 
 | family | schedule source | actual source | status |
 |---|---|---|---|
-| CPI | BLS ICS + per-release schedule page | BLS API v2 (index levels; BLS % changes when keyed) | armed (real API fixture, headline series) |
-| Employment Situation, PPI, JOLTS | BLS ICS + schedule page | BLS API v2 | implemented, **not armed** (synthetic fixtures only) |
+| CPI | BLS ICS + per-release schedule page | BLS API v2 (index levels; BLS % changes when keyed) | armed (real API fixture; YoY omitted when the year-ago month was never published) |
+| Employment Situation, PPI, JOLTS | BLS ICS + schedule page | BLS API v2 | armed (real API fixtures checked against BLS's release text) |
 | ECI, Productivity (P/R), Import/Export prices | BLS ICS + schedule page | — | schedule only |
 | PCE (Personal Income and Outlays) | BEA schedule page | BEA release page highlight table | armed (real fixture) |
 | GDP second / third estimate | BEA schedule page | BEA release page table | armed (real fixture of second estimate) |
