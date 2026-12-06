@@ -134,9 +134,12 @@ value. HTTP `Date` headers are compared to the local clock; >30 s skew logs a P0
 Separate LaunchAgent (`python -m econ_calendar.watchdog`), checks every 90 s: process, `/health`
 (3 consecutive failures), daemon heartbeat (file + DB, >3 min), scheduler tick (>3 min), DB read/write,
 WAL/checkpoint, collector staleness, release-poll progress, disk (warn <5 GB, critical <2 GB), launchd
-state, parser/fetch failure counts. On a confirmed critical state: one controlled
-`launchctl kickstart -k`, wait 45 s, re-check → `RECOVERED_AUTOMATICALLY` (no message) or `DOWN`
-(one iMessage). Same failure mode is never re-sent; a new mode is sent at most every 15 min; one
+state, parser failures since the last successful sync, fetch failure counts. A critical state is
+confirmed only after 2 consecutive checks and never in the first 4 minutes after the watchdog starts.
+Then: one controlled `launchctl kickstart -k`, wait 45 s, re-check → `RECOVERED_AUTOMATICALLY` (no
+message) or `DOWN` (one iMessage). The re-check decides, so a kickstart that is slow to return but
+leaves a healthy daemon counts as recovered. When the critical failure clears, its incident closes with
+one `RECOVERED` even if lesser errors remain; those alert separately only if they last 30 min. Same failure mode is never re-sent; a new mode is sent at most every 15 min; one
 `RECOVERED` message closes the incident (same incident id). Restart backoff 5/15/60 min.
 Log: `logs/watchdog.jsonl`.
 

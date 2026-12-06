@@ -31,11 +31,17 @@ from .normalize import ET, iso_utc, now_utc, parse_iso
 log = logging.getLogger("econ_calendar.watchdog")
 
 
-def launchctl_restart(label: str = MAIN_LABEL, runner: Callable[..., Any] = subprocess.run) -> tuple[bool, str]:
+def launchctl_restart(label: str = MAIN_LABEL, runner: Callable[..., Any] = subprocess.run,
+                      timeout: float = 90) -> tuple[bool | None, str]:
+    """Returns (True, detail) on exit 0, (False, detail) on an error, and
+    (None, detail) when launchctl did not return in time: the outcome is then
+    unknown and the post-restart health check decides."""
     try:
         r = runner(["launchctl", "kickstart", "-k", f"gui/{os.getuid()}/{label}"], capture_output=True, text=True,
-                   timeout=30)
-    except (OSError, subprocess.TimeoutExpired) as e:
+                   timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None, f"launchctl kickstart did not return within {timeout:.0f}s"
+    except OSError as e:
         return False, f"{type(e).__name__}: {e}"
     return r.returncode == 0, (r.stderr or r.stdout or "").strip()[:200]
 
@@ -48,15 +54,18 @@ def _fmt_et(ts: str | None) -> str:
 
 class Watchdog:
     def __init__(self, settings: Settings, *, sender: Sender | None = None,
-                 restart: Callable[[], tuple[bool, str]] | None = None,
+                 restart: Callable[[], tuple[bool | None, str]] | None = None,
                  sleep: Callable[[float], None] = _time.sleep, clock: Callable[[], datetime] = now_utc,
                  check_kw: dict[str, Any] | None = None, jsonl: Callable[..., None] | None = None):
         self.settings = settings
         self.cfg = settings.watchdog
         self.sender = sender or IMessageSender(settings)
-        self.restart = restart or launchctl_restart
+        self.restart = restart or (lambda: launchctl_restart(
+            timeout=float(self.cfg.get("kickstart_timeout_seconds", 90))))
         self.sleep = sleep
         self.clock = clock
+        self.started_at = clock()
+        self.critical_streak = 0
         self.check_kw = check_kw or {}
         self.state_path = settings.health_dir / "watchdog_state.json"
         self.state = self._load()
@@ -139,10 +148,16 @@ class Watchdog:
     def _recovered_text(self, inc: dict[str, Any], checks: list[Check]) -> str:
         mins = int((self.clock() - parse_iso(inc["opened_at"])).total_seconds() // 60)
         sync = next((c for c in checks if c.name == "collector_run_recent"), None)
-        return "\n".join([
-            "✅ ECON CALENDAR RECOVERED", "", "Service healthy again.", f"Downtime: {mins} minutes",
-            f"Automatic restart: {inc.get('restart_result') or 'NOT ATTEMPTED'}",
-            f"Latest sync: {'OK' if sync and sync.ok else 'STALE'}", f"Incident: {inc['id']}"])
+        lines = ["✅ ECON CALENDAR RECOVERED", "",
+                 "Service running again." if inc["severity"] == CRITICAL else "Service healthy again.",
+                 f"Downtime: {mins} minutes",
+                 f"Automatic restart: {inc.get('restart_result') or 'NOT ATTEMPTED'}",
+                 f"Latest sync: {'OK' if sync and sync.ok else 'STALE'}"]
+        remaining = [c.name for c in checks if not c.ok and c.severity == ERROR]
+        if remaining:
+            lines.append("Still degraded (no further text unless it lasts): " + ", ".join(remaining))
+        lines.append(f"Incident: {inc['id']}")
+        return "\n".join(lines)
 
     # ------------------------------------------------------------ restart
     def _restart_allowed(self) -> bool:
@@ -161,6 +176,26 @@ class Watchdog:
         level = worst(checks)
         self._jsonl("watchdog_check", level=level, checks=checks_json(checks))
         inc = self.state.get("incident")
+
+        if level == CRITICAL and (inc is None or inc["severity"] != CRITICAL):
+            # Not yet confirmed: during start-up grace, or before N consecutive critical checks.
+            self.critical_streak += 1
+            grace = timedelta(seconds=float(self.cfg.get("startup_grace_seconds", 0)))
+            need = int(self.cfg.get("critical_confirm_checks", 1))
+            if now - self.started_at < grace or self.critical_streak < need:
+                self._jsonl("watchdog_critical_unconfirmed", failure_mode=self.failure_mode(checks, CRITICAL),
+                            streak=self.critical_streak, in_startup_grace=now - self.started_at < grace)
+                self._save()
+                return {"status": "UNCONFIRMED", "level": level}
+        elif level != CRITICAL:
+            self.critical_streak = 0
+
+        if inc and inc["severity"] == CRITICAL and level != CRITICAL:
+            # The critical failure is gone: close that incident (one RECOVERED if DOWN was sent).
+            # Remaining non-critical errors are handled below as a new, separate condition.
+            self._close_incident(inc, checks)
+            self.state["error_since"] = None
+            inc = None
 
         if level not in (CRITICAL, ERROR):
             self.state["error_since"] = None
@@ -186,9 +221,13 @@ class Watchdog:
             self._save()
             return {"status": "ERROR", "level": level, "incident": inc and inc["id"]}
 
-        # CRITICAL
+        # CRITICAL (confirmed)
         mode = self.failure_mode(checks, CRITICAL)
         if inc is None or inc["severity"] != CRITICAL:
+            if inc is not None:  # an open non-critical incident escalates into this one
+                inc["status"] = "ESCALATED"
+                inc["closed_at"] = iso_utc(now)
+                self.state.setdefault("history", []).append(inc)
             inc = self._open_incident(CRITICAL, mode)
             self._jsonl("watchdog_failure_confirmed", incident_id=inc["id"], failure_mode=mode)
             if self._restart_allowed():
@@ -200,7 +239,9 @@ class Watchdog:
                 self.sleep(float(self.cfg["restart_wait_seconds"]))
                 checks = self.check()
                 level = worst(checks)
-                if ok and level != CRITICAL:
+                # The health re-check decides: a kickstart that timed out (ok is None) but left a
+                # healthy daemon is a successful restart, not an outage.
+                if ok is not False and level != CRITICAL:
                     inc["restart_result"] = "SUCCESS"
                     inc["status"] = "RECOVERED_AUTOMATICALLY"
                     self._jsonl("watchdog_restart_success", incident_id=inc["id"], detail=detail)
@@ -255,6 +296,7 @@ class Watchdog:
             self._jsonl("watchdog_check", incident_id=inc["id"], alert="suppressed_duplicate", failure_mode=mode)
 
     def _close_incident(self, inc: dict[str, Any], checks: list[Check]) -> None:
+        self.critical_streak = 0
         if inc.get("down_alert_at"):
             self._alert("RECOVERED", self._recovered_text(inc, checks), inc["id"])
         inc["closed_at"] = iso_utc(self.clock())

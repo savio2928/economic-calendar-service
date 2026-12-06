@@ -71,8 +71,12 @@ def world(settings):
     return World(settings)
 
 
-def make(world, sender=None):
+def make(world, sender=None, immediate=True):
+    """immediate: act on the first critical check (no start-up grace, no confirmation),
+    so each test can focus on one behaviour. The real defaults are tested below."""
     w = world
+    if immediate:
+        w.settings.watchdog.update(startup_grace_seconds=0, critical_confirm_checks=1)
     return Watchdog(w.settings, sender=sender or RecordingSender(), restart=w.restart, sleep=w.sleep,
                     clock=lambda: w.now,
                     check_kw={"api_probe": lambda: (w.api_up, "HTTP 200" if w.api_up else "ConnectError"),
@@ -245,3 +249,106 @@ def test_watchdog_module_does_not_import_collectors():
             "or m=='econ_calendar.scheduler']; print(bad); sys.exit(1 if bad else 0)")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ------------------------------------------------------------ start-up / confirmation / timeouts
+
+def test_startup_grace_no_action_before_first_heartbeat(world):
+    s = RecordingSender()
+    (world.settings.health_dir / "daemon_heartbeat.json").unlink()   # daemon not started yet
+    world.daemon_alive = False
+    wd = make(world, s, immediate=False)
+    for _ in range(2):
+        assert wd.run_once()["status"] == "UNCONFIRMED"
+        world.advance(1.5, beat=False)
+    world.daemon_alive = True
+    world.beat()
+    assert wd.run_once()["status"] == "HEALTHY"
+    assert world.restarts == 0 and s.sent == []
+
+
+def test_critical_needs_two_consecutive_checks(world):
+    s = RecordingSender()
+    wd = make(world, s, immediate=False)
+    world.advance(5)                                    # past start-up grace
+    assert wd.run_once()["status"] == "HEALTHY"
+    world.daemon_alive = False
+    world.advance(4, beat=False)
+    assert wd.run_once()["status"] == "UNCONFIRMED" and world.restarts == 0
+    world.advance(1.5, beat=False)
+    assert wd.run_once()["status"] == "RECOVERED_AUTOMATICALLY" and world.restarts == 1
+    assert s.sent == []
+
+
+def test_one_bad_check_then_healthy_resets_streak(world):
+    wd = make(world, immediate=False)
+    world.advance(5)
+    world.daemon_alive = False
+    world.advance(4, beat=False)
+    assert wd.run_once()["status"] == "UNCONFIRMED"
+    world.daemon_alive = True
+    world.advance(1.5)
+    assert wd.run_once()["status"] == "HEALTHY"
+    world.daemon_alive = False
+    world.advance(4, beat=False)
+    assert wd.run_once()["status"] == "UNCONFIRMED" and world.restarts == 0
+
+
+def test_kickstart_timeout_but_healthy_is_success(world):
+    s = RecordingSender()
+
+    def slow_restart():
+        world.restart()
+        return None, "launchctl kickstart did not return within 90s"
+
+    wd = make(world, s)
+    wd.restart = slow_restart
+    world.daemon_alive = False
+    world.advance(4, beat=False)
+    assert wd.run_once()["status"] == "RECOVERED_AUTOMATICALLY"
+    assert s.sent == []
+
+
+def test_launchctl_restart_timeout_is_unknown_not_failure():
+    from econ_calendar.watchdog import launchctl_restart
+
+    def runner(*a, **k):
+        raise subprocess.TimeoutExpired(cmd="launchctl", timeout=k["timeout"])
+
+    ok, detail = launchctl_restart(runner=runner, timeout=5)
+    assert ok is None and "did not return within 5s" in detail
+
+
+def test_critical_cleared_with_remaining_errors_sends_recovered(world):
+    """Daemon back but non-critical errors remain (e.g. no successful sync yet):
+    the DOWN incident still closes with one RECOVERED; the errors alert only if prolonged."""
+    s = RecordingSender()
+    wd = make(world, s)
+    world.daemon_alive, world.restart_fixes = False, False
+    world.advance(4, beat=False)
+    assert wd.run_once()["status"] == "DOWN" and len(s.sent) == 1
+    st = open_store(world.settings.db_path)
+    for i in range(10):
+        st.record_parse_failure("bls", "schedule_entry", f"bad {i}", now=world.now)
+    st.close()
+    world.daemon_alive = True
+    world.advance(1.5)
+    assert wd.run_once()["status"] == "ERROR"
+    assert len(s.sent) == 2 and s.sent[1].startswith("✅ ECON CALENDAR RECOVERED")
+    assert "Still degraded" in s.sent[1] and "parser_failures" in s.sent[1]
+    assert wd.state["incident"] is None
+    for _ in range(10):                                 # 15 minutes: not prolonged yet
+        world.advance(1.5)
+        wd.run_once()
+    assert len(s.sent) == 2
+
+
+def test_parser_failures_before_last_successful_run_ignored(world):
+    st = open_store(world.settings.db_path)
+    for i in range(10):
+        st.record_parse_failure("bls", "schedule_entry", f"old {i}", now=world.now - timedelta(minutes=30))
+    rid = st.start_run("sync", ["bls"], world.now - timedelta(minutes=10))
+    st.finish_run(rid, success=True, seen=1, created=0, changed=0, errors=[], now=world.now - timedelta(minutes=5))
+    st.close()
+    checks = {c.name: c for c in make(world).check()}
+    assert checks["parser_failures"].ok

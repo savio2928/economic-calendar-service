@@ -107,6 +107,9 @@ DEFAULT_WATCHDOG = {
     "restart_backoff_minutes": [5, 15, 60],
     "duplicate_alert_suppress_minutes": 15,
     "prolonged_error_minutes": 30,
+    "startup_grace_seconds": 240,
+    "critical_confirm_checks": 2,
+    "kickstart_timeout_seconds": 90,
 }
 
 

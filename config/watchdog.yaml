@@ -16,3 +16,11 @@ restart_backoff_minutes:
 - 60
 duplicate_alert_suppress_minutes: 15
 prolonged_error_minutes: 30
+# After the watchdog starts (login, install, reboot) critical findings are only logged
+# for this long, so it never acts before the daemon's first heartbeat.
+startup_grace_seconds: 240
+# A critical state must be seen on this many consecutive checks before a restart.
+critical_confirm_checks: 2
+# launchctl kickstart -k can block while the old process exits. A timeout is not a
+# failure by itself: the post-restart health check decides.
+kickstart_timeout_seconds: 90

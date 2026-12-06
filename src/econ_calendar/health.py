@@ -201,10 +201,16 @@ def run_checks(settings: Settings, store: Store | None, *, now: datetime | None 
         checks.append(Check("launchd_main", bool(running), CRITICAL, detail))
     # 11/12 repeated failures
     if store is not None:
-        pf = store.recent_failures("parser_failures", now - timedelta(hours=24))
+        # Parser failures count from the last successful collector run (at most 24h back), so
+        # failures that a later clean run superseded do not keep the service flagged for a day.
+        since = now - timedelta(hours=24)
+        last_ok = store.last_run(success_only=True)
+        if last_ok and last_ok["finished_at"]:
+            since = max(since, parse_iso(last_ok["finished_at"]))
+        pf = store.recent_failures("parser_failures", since)
         sf = store.recent_failures("source_fetches", now - timedelta(hours=1))
         checks.append(Check("parser_failures", pf <= int(cfg["parser_failure_threshold"]), ERROR,
-                            f"{pf} parser failures in 24h"))
+                            f"{pf} parser failures since the last successful sync (max 24h)"))
         checks.append(Check("fetch_failures", sf <= int(cfg["fetch_failure_threshold"]), ERROR,
                             f"{sf} failed source fetches in 1h"))
     return checks
